@@ -187,6 +187,59 @@
     [data-theme="dark"] .svg-attack text.svg-section-label-dark  { fill: #9a9a94; }
     [data-theme="dark"] .svg-attack text.svg-section-label-light { fill: #c8f060; }
     [data-theme="dark"] .svg-attack line { stroke: #2a2a2a; }
+
+    /* ── THREAT TABLE ── */
+    .ed-table-wrap { overflow-x: auto; margin-top: 3rem; }
+    .ed-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .92rem;
+    }
+    .ed-table th {
+      font-family: var(--font-mono);
+      font-size: .64rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-align: left;
+      padding: .9rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .ed-table td {
+      padding: 1.1rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .ed-table td:first-child { color: var(--text); font-weight: 500; white-space: nowrap; }
+
+    /* ── V1 vs V2 COMPARE ── */
+    .ed-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    @media (max-width: 720px) { .ed-compare { grid-template-columns: 1fr; } }
+    .ed-compare__card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      background: var(--surface);
+    }
+    .ed-compare__card--new { border-color: var(--accent); border-width: 2px; }
+    .ed-compare__tag {
+      font-family: var(--font-mono);
+      font-size: .62rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .ed-compare__card--new .ed-compare__tag { color: var(--accent); }
+    .ed-compare__card h3 { margin: .5rem 0 1rem; }
+    .ed-compare__card ul { margin: 0; padding-left: 1.1rem; color: var(--text-muted); line-height: 1.7; }
   </style>
 </head>
 
@@ -201,6 +254,7 @@
       <li><a href="#why">Why</a></li>
       <li><a href="#architecture">Architecture</a></li>
       <li><a href="#security">Security</a></li>
+      <li><a href="#crypto-agility">Crypto</a></li>
       <li><a href="#future">Future</a></li>
       <li>
         <button
@@ -249,7 +303,7 @@
 
       <div class="ed-hero__meta">
         <span class="meta-author">Alessandro Marocchini</span>
-        <span class="meta-date">25 May 2026</span>
+        <span class="meta-date">25 May 2026 · Updated 3 Dec 2026</span>
         <span>Travelguidehub</span>
         <span>React Native</span>
         <span>Node.js</span>
@@ -426,61 +480,70 @@
       <h2>Device-Bound Identity</h2>
 
       <p class="lead">
-        Instead of storing personal accounts, the application
-        generates an anonymous, salted and irreversible identity
-        scoped to the current installation.
+        The app never asks who you are. Instead, the phone itself
+        becomes the credential: it holds a private key that never
+        leaves the device, and proves it is "the same phone as before"
+        by signing a fresh challenge every time it connects.
+      </p>
+
+      <p>
+        Think of it as a wax seal rather than a password. A password
+        is a secret you have to send to the server, so it can be
+        intercepted, guessed or leaked. A seal stays in your hand;
+        the server only checks the imprint. Copying the imprint is
+        useless without the seal.
       </p>
 
       <!-- Stats -->
       <div class="ed-stats">
         <div class="ed-stat">
-          <span class="ed-stat__number">0%</span>
-          <span class="ed-stat__label">Password usage</span>
+          <span class="ed-stat__number">0</span>
+          <span class="ed-stat__label">Passwords, emails or phone numbers</span>
         </div>
         <div class="ed-stat">
-          <span class="ed-stat__number">16</span>
-          <span class="ed-stat__label">Char hash identity</span>
+          <span class="ed-stat__number">128&#8209;bit</span>
+          <span class="ed-stat__label">Random identity, not derived from device data</span>
         </div>
         <div class="ed-stat">
-          <span class="ed-stat__number">GDPR</span>
-          <span class="ed-stat__label">Privacy by design</span>
+          <span class="ed-stat__number">0</span>
+          <span class="ed-stat__label">Secrets sent over the network</span>
         </div>
         <div class="ed-stat">
-          <span class="ed-stat__number">SHA‑256</span>
-          <span class="ed-stat__label">Hashing algorithm</span>
+          <span class="ed-stat__number">v1 → v2</span>
+          <span class="ed-stat__label">Versioned, crypto-agile format</span>
         </div>
       </div>
 
       <!-- INFOGRAFICA — Architettura verticale -->
       <div class="ed-infographic">
-        <div class="ed-infographic__title">Identity Generation Flow</div>
+        <div class="ed-infographic__title">Identity Lifecycle</div>
         <div style="max-width:480px; margin: 0 auto;">
-
-          <div class="arch-node">
-            <span class="arch-node__icon">📱</span>
-            <div>
-              <span class="arch-node__label">Device Identifier</span>
-              <span class="arch-node__sub">Installation-scoped unique ID</span>
-            </div>
-          </div>
-
-          <div class="arch-arrow">↓</div>
-
-          <div class="arch-node">
-            <span class="arch-node__icon">🕐</span>
-            <div>
-              <span class="arch-node__label">Salt with Timestamp</span>
-              <span class="arch-node__sub">install_time + device_id</span>
-            </div>
-          </div>
-
-          <div class="arch-arrow">↓</div>
 
           <div class="arch-node">
             <span class="arch-node__icon">🔐</span>
             <div>
-              <span class="arch-node__label">SHA-256 Hash</span>
-              <span class="arch-node__sub">Irreversible one-way function</span>
+              <span class="arch-node__label">Key pair in secure hardware</span>
+              <span class="arch-node__sub">Secure Enclave · StrongBox · WebCrypto (non-extractable)</span>
+            </div>
+          </div>
+
+          <div class="arch-arrow">↓</div>
+
+          <div class="arch-node">
+            <span class="arch-node__icon">📮</span>
+            <div>
+              <span class="arch-node__label">Register public key</span>
+              <span class="arch-node__sub">Server assigns a random 128-bit ID</span>
+            </div>
+          </div>
+
+          <div class="arch-arrow">↓</div>
+
+          <div class="arch-node">
+            <span class="arch-node__icon">✍️</span>
+            <div>
+              <span class="arch-node__label">Sign a fresh challenge</span>
+              <span class="arch-node__sub">Proof of possession on every session</span>
             </div>
           </div>
 
@@ -489,8 +552,8 @@
           <div class="arch-node" style="border-color: var(--accent); border-width: 2px;">
             <span class="arch-node__icon">🎫</span>
             <div>
-              <span class="arch-node__label" style="color:var(--accent)">Anonymous Identity (16 chars)</span>
-              <span class="arch-node__sub">No email · No password · No PII</span>
+              <span class="arch-node__label" style="color:var(--accent)">Short-lived session token</span>
+              <span class="arch-node__sub">Minutes, bound to the key · No email · No password</span>
             </div>
           </div>
 
@@ -503,11 +566,11 @@
         <div class="ed-flow__step">
           <div class="ed-flow__num">01</div>
           <div>
-            <span class="ed-flow__title">Retrieve device identifier</span>
+            <span class="ed-flow__title">Create a key the phone can't give away</span>
             <p class="ed-flow__body">
-              Generate a temporary installation-based identity
-              using the device's unique hardware token,
-              scoped to the current app installation.
+              On first launch the app generates a key pair inside the
+              device's secure hardware. The private half is marked
+              non-exportable: not even the app itself can read it out.
             </p>
           </div>
         </div>
@@ -515,11 +578,12 @@
         <div class="ed-flow__step">
           <div class="ed-flow__num">02</div>
           <div>
-            <span class="ed-flow__title">Salt with timestamp</span>
+            <span class="ed-flow__title">Register only the public half</span>
             <p class="ed-flow__body">
-              The identity changes after reinstall,
-              preventing persistent cross-session tracking
-              and aligning with GDPR minimization principles.
+              The server stores the public key and gives it a random
+              identifier. Nothing about the device (hardware IDs,
+              timestamps) goes into that identifier, so it can't be
+              guessed or recomputed.
             </p>
           </div>
         </div>
@@ -527,10 +591,23 @@
         <div class="ed-flow__step">
           <div class="ed-flow__num">03</div>
           <div>
-            <span class="ed-flow__title">Generate SHA-256 hash</span>
+            <span class="ed-flow__title">Prove possession, every time</span>
             <p class="ed-flow__body">
-              No emails, passwords or personal data are ever
-              stored or transmitted. The hash is the identity.
+              To open a session the server sends a one-time challenge,
+              the device signs it, the server verifies the signature and
+              issues a token that expires within minutes.
+            </p>
+          </div>
+        </div>
+
+        <div class="ed-flow__step">
+          <div class="ed-flow__num">04</div>
+          <div>
+            <span class="ed-flow__title">Store less, even on the server</span>
+            <p class="ed-flow__body">
+              The database keeps a keyed hash of the identifier
+              (HMAC with a server-side "pepper" held in a key vault).
+              A stolen database dump contains nothing an attacker can replay.
             </p>
           </div>
         </div>
@@ -538,22 +615,61 @@
       </div>
 
       <!-- Codice -->
-<pre><code><span class="cmt">// Zero Login — identity generation</span>
-<span class="kw">const</span> raw = deviceId + Date.<span class="num">now</span>();
+<pre><code><span class="cmt">// Zero Login v2 — device side (simplified)</span>
+<span class="kw">const</span> keys = <span class="kw">await</span> crypto.subtle.<span class="num">generateKey</span>(
+  { name: <span class="str">"ECDSA"</span>, namedCurve: <span class="str">"P-256"</span> },
+  <span class="kw">false</span>,                          <span class="cmt">// private key is non-extractable</span>
+  [<span class="str">"sign"</span>, <span class="str">"verify"</span>]
+);
 
-<span class="kw">const</span> hashedId =
-  <span class="num">sha256</span>(raw).<span class="num">slice</span>(<span class="num">0</span>, <span class="num">16</span>);
+<span class="cmt">// 1. register once: server returns a random 128-bit id</span>
+<span class="kw">const</span> { id } = <span class="kw">await</span> api.<span class="num">register</span>({
+  alg: <span class="str">"v2:p256"</span>,                   <span class="cmt">// versioned → crypto-agile</span>
+  publicKey: <span class="kw">await</span> <span class="num">exportPublic</span>(keys.publicKey)
+});
 
-<span class="cmt">// Result: "a3f1b9c0e2d47812" — anonymous, ephemeral</span></code></pre>
+<span class="cmt">// 2. every session: sign a one-time challenge</span>
+<span class="kw">const</span> { nonce } = <span class="kw">await</span> api.<span class="num">challenge</span>(id);
+<span class="kw">const</span> signature = <span class="kw">await</span> <span class="num">sign</span>(keys.privateKey, nonce);
+<span class="kw">const</span> { token } = <span class="kw">await</span> api.<span class="num">session</span>({ id, nonce, signature });
+
+<span class="cmt">// token: short-lived, useless without the key that signed it</span></code></pre>
+
+      <!-- v1 vs v2 -->
+      <div class="ed-compare">
+        <div class="ed-compare__card">
+          <span class="ed-compare__tag">v1 — First iteration</span>
+          <h3>A hash that identifies</h3>
+          <ul>
+            <li><code>sha256(deviceId + Date.now())</code>, truncated to 16 chars</li>
+            <li>Whoever knows the string <em>is</em> the user (bearer identifier)</li>
+            <li>Inputs are predictable, so "irreversible" depends on luck</li>
+            <li>64 bits: tight margin against brute force</li>
+          </ul>
+        </div>
+        <div class="ed-compare__card ed-compare__card--new">
+          <span class="ed-compare__tag">v2 — Current</span>
+          <h3>A key that proves</h3>
+          <ul>
+            <li>Private key locked in secure hardware</li>
+            <li>A leaked ID is useless without the device</li>
+            <li>Random 128-bit identifiers, nothing derived from the device</li>
+            <li>Algorithm version stored with every key</li>
+          </ul>
+        </div>
+      </div>
 
       <!-- Callout -->
       <div class="ed-callout">
-        <span class="ed-callout__title">Privacy by design</span>
+        <span class="ed-callout__title">Privacy by design — what it does and doesn't mean</span>
         <p>
-          Cross-installation tracking is impossible
-          <strong>by architecture</strong>, not only by policy.
-          Even Travelguidehub's own servers cannot correlate
-          two sessions from the same device after reinstall.
+          A reinstall creates a brand-new key and a brand-new identity, and
+          the two are never linked: cross-installation correlation is
+          prevented <strong>by architecture</strong>, not only by policy.
+          Within a single installation, though, the identifier is stable,
+          and under GDPR a pseudonymous ID is still personal data. So it is
+          treated as such: minimal retention, a "forget this device" button,
+          and no linking with other datasets.
         </p>
       </div>
 
@@ -586,13 +702,14 @@
 
           <p class="lead">
             No passwords means no credential stuffing,
-            no phishing pages and dramatically reduced risk exposure.
+            no phishing pages and no secret worth stealing from the database.
           </p>
 
           <p>
             The architecture embraces <strong>minimization</strong>:
-            collect less, protect more. When there's nothing to steal,
-            there's nothing to breach.
+            collect less, protect more. The server holds public keys,
+            which are public by definition, and keyed hashes of identifiers.
+            A breach exposes nothing that can be replayed.
           </p>
 
           <!-- INFOGRAFICA — Confronto attack surface -->
@@ -630,23 +747,65 @@
                     letter-spacing="1" class="svg-section-label-light">ZERO LOGIN</text>
 
               <rect x="0" y="108" width="320" height="12" rx="2" class="svg-good-bg"/>
-              <text x="8" y="118" font-family="DM Mono,monospace" font-size="7" class="svg-good-label">0% — No credentials to steal</text>
+              <text x="8" y="118" font-family="DM Mono,monospace" font-size="7" class="svg-good-label">No credentials to steal</text>
 
               <rect x="0" y="126" width="320" height="12" rx="2" class="svg-good-bg"/>
-              <text x="8" y="136" font-family="DM Mono,monospace" font-size="7" class="svg-attack">0% — No login page to spoof</text>
+              <text x="8" y="136" font-family="DM Mono,monospace" font-size="7" class="svg-attack">No login page to spoof</text>
 
               <rect x="0" y="144" width="320" height="12" rx="2" class="svg-good-bg"/>
               <rect x="0" y="144" width="14" height="12" rx="2" class="svg-good-bar"/>
-              <text x="322" y="154" font-family="DM Mono,monospace" font-size="7" class="svg-attack">Minimal — anonymous hashes only</text>
+              <text x="322" y="154" font-family="DM Mono,monospace" font-size="7" class="svg-attack">Public keys only</text>
             </svg>
           </div>
 
-          <p style="margin-top:1.5rem;">
-            The architecture embraces minimization:
-            collect less, protect more.
-          </p>
         </div>
 
+      </div>
+
+      <!-- Threat model -->
+      <h3 style="margin-top:5rem;">What can still go wrong — and how it's handled</h3>
+      <p>
+        Removing the login removes a whole class of attacks, not all of them.
+        An honest architecture names its remaining risks.
+      </p>
+
+      <div class="ed-table-wrap">
+        <table class="ed-table">
+          <thead>
+            <tr>
+              <th>Risk</th>
+              <th>In plain words</th>
+              <th>Mitigation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Leaked identifier</td>
+              <td>Someone copies the user's ID from a log or a request.</td>
+              <td>Useless on its own: every session requires a signature from the device key.</td>
+            </tr>
+            <tr>
+              <td>Fake accounts</td>
+              <td>Reinstalling is free, so one person can create thousands of identities.</td>
+              <td>Device attestation (App Attest, Play Integrity), rate limits per key, anonymous anti-abuse tokens.</td>
+            </tr>
+            <tr>
+              <td>Compromised device</td>
+              <td>Malware on a rooted phone uses the key while it's there.</td>
+              <td>Hardware-backed keys can't be copied off the phone; attestation flags tampered devices; short tokens limit the damage.</td>
+            </tr>
+            <tr>
+              <td>Lost or new phone</td>
+              <td>No account means nothing to recover by default.</td>
+              <td>Optional, user-initiated: transfer via QR signed by the old device, a recovery code, or upgrade to a synced passkey.</td>
+            </tr>
+            <tr>
+              <td>Revocation</td>
+              <td>A key must be switched off, by the user or by us.</td>
+              <td>Server-side key registry (active / revoked) and a "forget this device" endpoint, which also serves GDPR erasure.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
     </div>
@@ -661,50 +820,51 @@
       <span class="section-number">03.5 — Trust Model</span>
       <h2>Layered trust without credentials</h2>
       <p>
-        Zero Login replaces password-based trust with
-        multi-layered contextual signals —
-        each independently meaningless, powerful in combination.
+        One cryptographic anchor, plus optional signals that adjust
+        how much the system trusts a session. The anchor is mandatory;
+        the signals are coarse, processed on the device where possible,
+        and never used to identify the person.
       </p>
 
       <div class="ed-tier-grid" style="margin-top:3rem;">
 
-        <div class="ed-tier">
-          <div class="ed-tier__icon">📱</div>
-          <span class="ed-tier__name">Layer 1</span>
-          <div class="ed-tier__title">Device</div>
+        <div class="ed-tier ed-tier--featured">
+          <div class="ed-tier__icon">🔑</div>
+          <span class="ed-tier__name">Layer 1 · Anchor</span>
+          <div class="ed-tier__title">Device key</div>
           <p class="ed-tier__desc">
-            Installation-scoped anonymous hash.
-            Regenerated on reinstall, ephemeral by design.
+            Hardware-bound private key. Proves "same installation"
+            on every session. A new one on every reinstall.
+          </p>
+        </div>
+
+        <div class="ed-tier">
+          <div class="ed-tier__icon">🛡️</div>
+          <span class="ed-tier__name">Layer 2</span>
+          <div class="ed-tier__title">Integrity</div>
+          <p class="ed-tier__desc">
+            Platform attestation confirms a genuine app
+            on a genuine, untampered device.
           </p>
         </div>
 
         <div class="ed-tier">
           <div class="ed-tier__icon">🌍</div>
-          <span class="ed-tier__name">Layer 2</span>
+          <span class="ed-tier__name">Layer 3</span>
           <div class="ed-tier__title">Context</div>
           <p class="ed-tier__desc">
-            Geographic and temporal signals.
-            Adds environmental trust without identifying the user.
-          </p>
-        </div>
-
-        <div class="ed-tier ed-tier--featured">
-          <div class="ed-tier__icon">🧬</div>
-          <span class="ed-tier__name">Layer 3</span>
-          <div class="ed-tier__title">Behavioral</div>
-          <p class="ed-tier__desc">
-            Usage patterns and interaction entropy.
-            Implicit, passive, impossible to phish.
+            Coarse signals (country, time of day) to spot anomalies.
+            Never precise location, never stored long-term.
           </p>
         </div>
 
         <div class="ed-tier">
-          <div class="ed-tier__icon">🔑</div>
+          <div class="ed-tier__icon">🧬</div>
           <span class="ed-tier__name">Layer 4</span>
-          <div class="ed-tier__title">Cryptographic</div>
+          <div class="ed-tier__title">Behavioral</div>
           <p class="ed-tier__desc">
-            SHA-256 one-way hash as identity anchor.
-            No reversal, no correlation, no recovery.
+            Usage patterns, evaluated on the device. Experimental:
+            powerful, but it's also profiling, so it stays opt-in.
           </p>
         </div>
 
@@ -714,18 +874,120 @@
   </section>
 
   <!-- ═══════════════════════════════════════════════
-       04 — FUTURE
+       04 — CRYPTO-AGILITY
+  ═══════════════════════════════════════════════ -->
+  <section id="crypto-agility" class="ed-section ed-section--dark">
+    <div class="container">
+
+      <span class="section-number">04 — Crypto-Agility</span>
+      <h2>Built to outlive its own algorithms</h2>
+
+      <p class="lead">
+        Every lock is eventually picked. The question is not
+        <em>if</em> today's cryptography will weaken, but whether
+        the system can change locks without changing the doors.
+      </p>
+
+      <p>
+        The most concrete threat is quantum computing. A sufficiently
+        large quantum computer would break today's signature schemes
+        (ECDSA, Ed25519), while hash functions like SHA-256 hold up well at full length.
+        Nobody can predict the date, so Zero Login doesn't try to:
+        it is designed so that swapping an algorithm is a routine
+        operation, not an emergency.
+      </p>
+
+      <div class="ed-flow" style="margin-top:3rem;">
+
+        <div class="ed-flow__step">
+          <div class="ed-flow__num">01</div>
+          <div>
+            <span class="ed-flow__title">Every key says what it is</span>
+            <p class="ed-flow__body">
+              Each stored key and identifier carries a version prefix
+              (<code>v2:p256:…</code>). When an algorithm falls,
+              we know exactly which records are affected.
+            </p>
+          </div>
+        </div>
+
+        <div class="ed-flow__step">
+          <div class="ed-flow__num">02</div>
+          <div>
+            <span class="ed-flow__title">Migrate on next contact</span>
+            <p class="ed-flow__body">
+              Since identity lives on the device, migration is natural:
+              the phone authenticates with its old key one last time
+              and registers a new one. No user action, no downtime.
+            </p>
+          </div>
+        </div>
+
+        <div class="ed-flow__step">
+          <div class="ed-flow__num">03</div>
+          <div>
+            <span class="ed-flow__title">A remote off-switch</span>
+            <p class="ed-flow__body">
+              The list of accepted algorithms is server configuration.
+              A deprecated one can be refused instantly, forcing
+              rotation without shipping an app update.
+            </p>
+          </div>
+        </div>
+
+        <div class="ed-flow__step">
+          <div class="ed-flow__num">04</div>
+          <div>
+            <span class="ed-flow__title">Hybrid, post-quantum ready</span>
+            <p class="ed-flow__body">
+              Signatures can pair a classical algorithm with a
+              post-quantum one (ML-DSA, NIST FIPS 204): an attacker
+              must break both. In transit, hybrid TLS key exchange
+              (X25519 + ML-KEM) protects against traffic recorded
+              today and decrypted tomorrow.
+            </p>
+          </div>
+        </div>
+
+        <div class="ed-flow__step">
+          <div class="ed-flow__num">05</div>
+          <div>
+            <span class="ed-flow__title">Short-lived everything</span>
+            <p class="ed-flow__body">
+              Tokens last minutes, session keys are ephemeral,
+              the server pepper rotates. A future break is worth
+              little if the secrets have already expired.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="ed-callout">
+        <span class="ed-callout__title">The rule behind it</span>
+        <p>
+          No home-made cryptography. Platform APIs and audited libraries
+          only, plus a living inventory of which algorithm is used where.
+          When the standards move, the system follows.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       05 — FUTURE
   ═══════════════════════════════════════════════ -->
   <section id="future" class="ed-section">
     <div class="container">
 
-      <span class="section-number">04 — Future</span>
+      <span class="section-number">05 — Future</span>
       <h2>Toward invisible authentication</h2>
 
       <p class="lead">
         Zero-login systems represent a broader shift:
         identity becomes <em>contextual</em>, temporary and ambient.
-        The login screen disappears not because we removed a feature —
+        The login screen disappears not because we removed a feature,
         but because identity stops requiring explicit expression.
       </p>
 
@@ -733,15 +995,16 @@
 
         <div>
           <p>
-            As device biometrics mature and behavioral cryptography
-            becomes mainstream, the concept of "proving who you are"
-            will feel as archaic as typing an IP address to visit a website.
+            As device biometrics mature and hardware-backed keys become
+            universal, the concept of "proving who you are" will feel as
+            archaic as typing an IP address to visit a website.
           </p>
           <p>
-            The next frontier is <strong>anticipatory identity</strong>:
-            systems that model trust progressively over session time,
-            elevating permissions silently as confidence grows —
-            without ever asking the user to act.
+            The next frontier is <strong>progressive trust</strong>:
+            systems that grow confidence over session time and unlock
+            sensitive actions only when it's earned. The ethical line is
+            clear: that confidence must be computed on the user's device,
+            and never become a profile on our servers.
           </p>
         </div>
 
@@ -762,30 +1025,30 @@
             <div class="ed-timeline__item ed-timeline__item--active">
               <div class="ed-timeline__dot"></div>
               <span class="ed-timeline__year">2026 — Now</span>
-              <div class="ed-timeline__title">Zero Login architecture</div>
+              <div class="ed-timeline__title">Zero Login v2</div>
               <p class="ed-timeline__desc">
-                Anonymous device-bound identities.
-                No credentials, full GDPR compliance.
+                Hardware-bound keys, anonymous identities,
+                versioned and crypto-agile from day one.
               </p>
             </div>
 
             <div class="ed-timeline__item">
               <div class="ed-timeline__dot"></div>
               <span class="ed-timeline__year">2028</span>
-              <div class="ed-timeline__title">Behavioral identity</div>
+              <div class="ed-timeline__title">On-device behavioral trust</div>
               <p class="ed-timeline__desc">
-                Trust levels derived from interaction entropy
-                and temporal patterns, not explicit auth.
+                Trust levels derived from interaction patterns,
+                computed locally, never centralized.
               </p>
             </div>
 
             <div class="ed-timeline__item">
               <div class="ed-timeline__dot"></div>
               <span class="ed-timeline__year">2030+</span>
-              <div class="ed-timeline__title">Ambient authentication</div>
+              <div class="ed-timeline__title">Post-quantum & ambient</div>
               <p class="ed-timeline__desc">
-                Identity is contextual, distributed and invisible.
-                The login concept no longer exists.
+                Post-quantum signatures become the default;
+                identity is contextual, distributed and invisible.
               </p>
             </div>
 
