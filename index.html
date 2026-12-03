@@ -253,6 +253,7 @@
     <ul class="ed-nav__links">
       <li><a href="#why">Why</a></li>
       <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#recovery">Recovery</a></li>
       <li><a href="#security">Security</a></li>
       <li><a href="#crypto-agility">Crypto</a></li>
       <li><a href="#future">Future</a></li>
@@ -677,6 +678,151 @@
   </section>
 
   <!-- ═══════════════════════════════════════════════
+       02.5 — RECOVERY
+  ═══════════════════════════════════════════════ -->
+  <section id="recovery" class="ed-section ed-section--surface">
+    <div class="container">
+
+      <span class="section-number">02.5 — Recovery</span>
+      <h2>Changing phone without losing anything</h2>
+
+      <p class="lead">
+        A key that can't leave the phone is what makes Zero Login secure,
+        and also its obvious weak spot: lose the phone, lose the identity.
+        The answer is a spare key, created on day one with a single touch.
+      </p>
+
+      <p>
+        Think of house keys that can't be duplicated. You keep one in
+        your pocket for every day, and a spare with someone you trust.
+        Here the "someone" is the keychain the user already has:
+        iCloud Keychain or Google Password Manager.
+      </p>
+
+      <!-- Two keys -->
+      <div class="ed-compare">
+        <div class="ed-compare__card">
+          <span class="ed-compare__tag">Everyday key</span>
+          <h3>Locked in the phone</h3>
+          <ul>
+            <li>Hardware-bound, non-exportable</li>
+            <li>Opens every session, silently</li>
+            <li>Lost together with the phone, by design</li>
+          </ul>
+        </div>
+        <div class="ed-compare__card ed-compare__card--new">
+          <span class="ed-compare__tag">Spare key</span>
+          <h3>A synced passkey</h3>
+          <ul>
+            <li>Created at first launch with a fingerprint</li>
+            <li>End-to-end encrypted in the user's Apple or Google keychain</li>
+            <li>Used only to enrol a new phone</li>
+            <li>Bound to a random ID: no name, no email</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Onboarding -->
+      <div class="ed-callout" style="margin-top:3rem;">
+        <span class="ed-callout__title">First launch, as the user sees it</span>
+        <p>
+          <strong>Welcome. No sign-up needed.</strong><br />
+          Confirm with your fingerprint to keep your trips safe even if you change phone.<br />
+          <strong>[ Continue with fingerprint ]</strong> &nbsp;·&nbsp; <em>Skip</em>
+        </p>
+        <p style="margin-top:.8rem;">
+          One touch, no typing. Phones without a fingerprint sensor fall back
+          to their own unlock method (face or PIN), handled by the operating system.
+        </p>
+      </div>
+
+      <!-- Lost phone -->
+      <h3 style="margin-top:4rem;">Lost phone: three steps</h3>
+      <div class="ed-flow" style="margin-top:2rem;">
+        <div class="ed-flow__step">
+          <div class="ed-flow__num">01</div>
+          <div>
+            <span class="ed-flow__title">Set up the new phone as usual</span>
+            <p class="ed-flow__body">
+              Signing in to the Apple or Google account, which users do anyway
+              for photos and contacts, brings the spare key along.
+            </p>
+          </div>
+        </div>
+        <div class="ed-flow__step">
+          <div class="ed-flow__num">02</div>
+          <div>
+            <span class="ed-flow__title">Tap "I've used the app before"</span>
+            <p class="ed-flow__body">
+              A fingerprint unlocks the spare key, which signs a server challenge:
+              "it's still me".
+            </p>
+          </div>
+        </div>
+        <div class="ed-flow__step">
+          <div class="ed-flow__num">03</div>
+          <div>
+            <span class="ed-flow__title">New everyday key, old one revoked</span>
+            <p class="ed-flow__body">
+              The new phone creates its own hardware key. The server links it to
+              the same identity and switches off the lost phone's key: whoever
+              finds it can't do anything.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Old phone in hand -->
+      <h3 style="margin-top:4rem;">New phone, old one still in hand</h3>
+      <p>
+        The old phone can vouch for the new one through a QR code. A plain QR
+        has a weakness, though: an attacker can trick the user into scanning
+        <em>their</em> code, so the old phone vouches for the attacker's key.
+        The fix is the same one passkeys use across devices (FIDO hybrid):
+        prove that the two phones are in the same room.
+      </p>
+      <div class="ed-tier-grid" style="margin-top:2rem;">
+        <div class="ed-tier">
+          <div class="ed-tier__icon">🔳</div>
+          <span class="ed-tier__name">Step 1</span>
+          <div class="ed-tier__title">QR with a session key</div>
+          <p class="ed-tier__desc">Single use, expires in two minutes, opens an encrypted channel.</p>
+        </div>
+        <div class="ed-tier ed-tier--featured">
+          <div class="ed-tier__icon">📶</div>
+          <span class="ed-tier__name">Step 2</span>
+          <div class="ed-tier__title">Bluetooth proximity</div>
+          <p class="ed-tier__desc">The phones must be a few metres apart. A remote attacker can't fake it.</p>
+        </div>
+        <div class="ed-tier">
+          <div class="ed-tier__icon">👆</div>
+          <span class="ed-tier__name">Step 3</span>
+          <div class="ed-tier__title">Fingerprint on the old phone</div>
+          <p class="ed-tier__desc">A stolen, unlocked phone is not enough to approve a transfer.</p>
+        </div>
+        <div class="ed-tier">
+          <div class="ed-tier__icon">🔔</div>
+          <span class="ed-tier__name">Step 4</span>
+          <div class="ed-tier__title">48-hour undo</div>
+          <p class="ed-tier__desc">"Your identity moved to a new phone. Wasn't you? Undo."</p>
+        </div>
+      </div>
+
+      <div class="ed-callout">
+        <span class="ed-callout__title">Edge cases</span>
+        <p>
+          <strong>Switching ecosystem after losing the phone</strong> (iPhone → Android):
+          the Apple keychain doesn't reach Android, so settings offer an optional
+          recovery code for users who move between platforms.
+          <strong>Users who skip the spare key</strong> keep using the app normally,
+          accepting that losing the phone means starting over.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
        03 — SECURITY
   ═══════════════════════════════════════════════ -->
   <section id="security" class="ed-section ed-section--dark">
@@ -797,7 +943,7 @@
             <tr>
               <td>Lost or new phone</td>
               <td>No account means nothing to recover by default.</td>
-              <td>Optional, user-initiated: transfer via QR signed by the old device, a recovery code, or upgrade to a synced passkey.</td>
+              <td>Spare passkey created at first launch with a fingerprint; QR transfer with Bluetooth proximity when the old phone is at hand (see Recovery).</td>
             </tr>
             <tr>
               <td>Revocation</td>
