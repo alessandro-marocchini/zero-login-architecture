@@ -240,6 +240,52 @@
     .ed-compare__card--new .ed-compare__tag { color: var(--accent); }
     .ed-compare__card h3 { margin: .5rem 0 1rem; }
     .ed-compare__card ul { margin: 0; padding-left: 1.1rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* ── STATUS CHIPS (roadmap / decision matrix) ── */
+    .chip {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: .6rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .2rem .55rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+    .chip--keep   { border-color: var(--accent); color: var(--accent); }
+    .chip--adapt  { border-color: #c05c1a; color: #c05c1a; }
+    .chip--drop   { border-color: rgba(200,40,40,.6); color: rgba(200,40,40,.85); }
+    [data-theme="dark"] .chip--adapt { border-color: #f9a67b; color: #f9a67b; }
+    [data-theme="dark"] .chip--drop  { border-color: #ff4444; color: #ff6666; }
+    .ed-table td .chip { margin-top: .15rem; }
+
+    /* ── ALGORITHM LADDER ── */
+    .alg-ladder {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+    @media (max-width: 720px) { .alg-ladder { grid-template-columns: 1fr; } }
+    .alg-step {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      background: var(--surface);
+    }
+    .alg-step--target { border-color: var(--accent); border-width: 2px; }
+    .alg-step code { font-size: .85rem; }
+    .alg-step__when {
+      font-family: var(--font-mono);
+      font-size: .62rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .alg-step--target .alg-step__when { color: var(--accent); }
+    .alg-step p { margin: .6rem 0 0; color: var(--text-muted); font-size: .92rem; line-height: 1.6; }
   </style>
 </head>
 
@@ -256,6 +302,7 @@
       <li><a href="#recovery">Recovery</a></li>
       <li><a href="#security">Security</a></li>
       <li><a href="#crypto-agility">Crypto</a></li>
+      <li><a href="#post-quantum">Post-Quantum</a></li>
       <li><a href="#future">Future</a></li>
       <li>
         <button
@@ -304,7 +351,7 @@
 
       <div class="ed-hero__meta">
         <span class="meta-author">Alessandro Marocchini</span>
-        <span class="meta-date">25 May 2026 · Updated 3 Dec 2026</span>
+        <span class="meta-date">25 May 2026 · Updated 4 Dec 2026</span>
         <span>Travelguidehub</span>
         <span>React Native</span>
         <span>Node.js</span>
@@ -502,7 +549,7 @@
           <span class="ed-stat__label">Passwords, emails or phone numbers</span>
         </div>
         <div class="ed-stat">
-          <span class="ed-stat__number">128&#8209;bit</span>
+          <span class="ed-stat__number">128&nbsp;→&nbsp;256&#8209;bit</span>
           <span class="ed-stat__label">Random identity, not derived from device data</span>
         </div>
         <div class="ed-stat">
@@ -510,8 +557,8 @@
           <span class="ed-stat__label">Secrets sent over the network</span>
         </div>
         <div class="ed-stat">
-          <span class="ed-stat__number">v1 → v2</span>
-          <span class="ed-stat__label">Versioned, crypto-agile format</span>
+          <span class="ed-stat__number">v1 → v3</span>
+          <span class="ed-stat__label">Versioned, crypto-agile format, post-quantum on the roadmap</span>
         </div>
       </div>
 
@@ -617,6 +664,7 @@
 
       <!-- Codice -->
 <pre><code><span class="cmt">// Zero Login v2 — device side (simplified)</span>
+<span class="cmt">// Today: P-256. Roadmap: P-384, then P-384 + ML-DSA-65 (see Post-Quantum)</span>
 <span class="kw">const</span> keys = <span class="kw">await</span> crypto.subtle.<span class="num">generateKey</span>(
   { name: <span class="str">"ECDSA"</span>, namedCurve: <span class="str">"P-256"</span> },
   <span class="kw">false</span>,                          <span class="cmt">// private key is non-extractable</span>
@@ -717,7 +765,8 @@
             <li>Created at first launch with a fingerprint</li>
             <li>End-to-end encrypted in the user's Apple or Google keychain</li>
             <li>Used only to enrol a new phone</li>
-            <li>Bound to a random ID: no name, no email</li>
+            <li>Bound to a random 256-bit root ID: no name, no email</li>
+            <li>Requests P-384 (ES384) first, falls back to what the keychain supports</li>
           </ul>
         </div>
       </div>
@@ -813,7 +862,9 @@
         <p>
           <strong>Switching ecosystem after losing the phone</strong> (iPhone → Android):
           the Apple keychain doesn't reach Android, so settings offer an optional
-          recovery code for users who move between platforms.
+          recovery code for users who move between platforms. The code carries
+          256 bits of randomness and the server keeps only an Argon2id hash of it:
+          no elliptic curves involved, so it stays safe in a post-quantum world.
           <strong>Users who skip the spare key</strong> keep using the app normally,
           accepting that losing the phone means starting over.
         </p>
@@ -948,7 +999,17 @@
             <tr>
               <td>Revocation</td>
               <td>A key must be switched off, by the user or by us.</td>
-              <td>Server-side key registry (active / revoked) and a "forget this device" endpoint, which also serves GDPR erasure.</td>
+              <td>Server-side key registry (active / revoked) and a "forget this device" endpoint, which also serves GDPR erasure. With recovery, "forget" applies to the whole root identity: every device key and passkey at once.</td>
+            </tr>
+            <tr>
+              <td>Quantum computer</td>
+              <td>A future machine could compute a private key from its public key.</td>
+              <td>Hybrid signature (P-384 + ML-DSA-65) on the roadmap; automatic key rotation; nothing encrypted to harvest, because signatures only prove a one-time challenge (see Post-Quantum).</td>
+            </tr>
+            <tr>
+              <td>Brute-forced challenges</td>
+              <td>Someone hammers the session endpoint with forged signatures.</td>
+              <td>Single-use challenges valid for 30 seconds, signature bound to context, identity suspended after repeated failures.</td>
             </tr>
           </tbody>
         </table>
@@ -1088,7 +1149,7 @@
             <p class="ed-flow__body">
               Signatures can pair a classical algorithm with a
               post-quantum one (ML-DSA, NIST FIPS 204): an attacker
-              must break both. In transit, hybrid TLS key exchange
+              must break both. The concrete plan is in the next section. In transit, hybrid TLS key exchange
               (X25519 + ML-KEM) protects against traffic recorded
               today and decrypted tomorrow.
             </p>
@@ -1100,8 +1161,9 @@
           <div>
             <span class="ed-flow__title">Short-lived everything</span>
             <p class="ed-flow__body">
-              Tokens last minutes, session keys are ephemeral,
-              the server pepper rotates. A future break is worth
+              Tokens last minutes, challenges seconds, session keys are
+              ephemeral, and the server pepper rotates through a versioned
+              key ring, so old hashes stay verifiable during the switch. A future break is worth
               little if the secrets have already expired.
             </p>
           </div>
@@ -1115,6 +1177,243 @@
           No home-made cryptography. Platform APIs and audited libraries
           only, plus a living inventory of which algorithm is used where.
           When the standards move, the system follows.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       04.5 — POST-QUANTUM ROADMAP
+  ═══════════════════════════════════════════════ -->
+  <section id="post-quantum" class="ed-section">
+    <div class="container">
+
+      <span class="section-number">04.5 — Post-Quantum Roadmap</span>
+      <h2>Changing the locks, one door at a time</h2>
+
+      <p class="lead">
+        Crypto-agility was a promise. In late 2026 the standards moved,
+        and this is the plan that keeps it.
+      </p>
+
+      <p>
+        NIST's final transition plan (IR&nbsp;8547, October 2026) now
+        deprecates 256-bit elliptic curves such as P-256 after 2030, the same
+        date as RSA-2048, and disallows every classical signature after 2035.
+        NSA's CNSA&nbsp;2.0 suite points the same way: P-384 as the classical
+        floor today, lattice-based ML-DSA as the destination. Zero Login runs
+        on P-256 today, so it has to move.
+      </p>
+
+      <!-- Audit -->
+      <h3 style="margin-top:4rem;">Where the current code stands</h3>
+      <div class="ed-table-wrap" style="margin-top:2rem;">
+        <table class="ed-table">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Today</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Device signature</td>
+              <td>ECDSA P-256 + SHA-256 (<code>v2:p256</code>), non-extractable WebCrypto key in IndexedDB.</td>
+              <td><span class="chip chip--drop">Must change</span><br/>Hardware isolation is right; the curve is on NIST's deprecation list and falls to a quantum computer.</td>
+            </tr>
+            <tr>
+              <td>Identifiers</td>
+              <td>128-bit random IDs, stored as HMAC-SHA256 with a server pepper.</td>
+              <td><span class="chip chip--adapt">Strengthen</span><br/>Hash functions survive quantum attacks; 256-bit IDs and SHA-384 add margin at no cost.</td>
+            </tr>
+            <tr>
+              <td>Challenges &amp; tokens</td>
+              <td>256-bit single-use nonce, 2-minute TTL; HMAC-signed session token, 5 minutes.</td>
+              <td><span class="chip chip--keep">Sound</span><br/>Signatures prove a one-time challenge and encrypt nothing, so there is no "harvest now, decrypt later" exposure.</td>
+            </tr>
+            <tr>
+              <td>Agility</td>
+              <td>Server whitelist of algorithms, client self-healing on 401/403, admin stats already grouped by algorithm.</td>
+              <td><span class="chip chip--keep">Ready</span><br/>The groundwork for rotation is already there.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Ladder -->
+      <h3 style="margin-top:4rem;">The algorithm ladder</h3>
+      <div class="alg-ladder">
+        <div class="alg-step">
+          <span class="alg-step__when">Today</span>
+          <h4 style="margin:.5rem 0 0;"><code>v2:p256</code></h4>
+          <p>ECDSA P-256. Native, hardware-bound, deprecated after 2030.</p>
+        </div>
+        <div class="alg-step">
+          <span class="alg-step__when">Phase 1</span>
+          <h4 style="margin:.5rem 0 0;"><code>v2:p384</code></h4>
+          <p>ECDSA P-384 + SHA-384. The CNSA classical curve, still native and non-extractable in every browser. Zero new dependencies.</p>
+        </div>
+        <div class="alg-step alg-step--target">
+          <span class="alg-step__when">Phase 3 · Target</span>
+          <h4 style="margin:.5rem 0 0;"><code>v3:p384+mldsa65</code></h4>
+          <p>Two keys, two signatures, both verified. P-384 keeps the hardware lock, ML-DSA-65 (FIPS 204) keeps out the quantum computer.</p>
+        </div>
+      </div>
+
+      <div class="ed-callout">
+        <span class="ed-callout__title">Why hybrid, and not pure post-quantum</span>
+        <p>
+          Browsers can't yet hold an ML-DSA key as a non-extractable
+          <code>CryptoKey</code>. A pure post-quantum key would sit in IndexedDB
+          as plain bytes, readable by any script injection. Pairing it with a
+          P-384 key that the browser refuses to export means an attacker needs
+          both a quantum computer <em>and</em> a way to steal from the device.
+          The cost is about 2&nbsp;KB of public key and 3.3&nbsp;KB of signature,
+          paid once every few minutes.
+        </p>
+      </div>
+
+      <!-- Options -->
+      <h3 style="margin-top:4rem;">Ten options considered</h3>
+      <p>
+        Each was weighed on security, effort and user friction. The final design
+        keeps seven, adapts one, and drops two.
+      </p>
+      <div class="ed-table-wrap" style="margin-top:2rem;">
+        <table class="ed-table">
+          <thead>
+            <tr>
+              <th>Option</th>
+              <th>What it does</th>
+              <th>Decision</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 · P-384 now</td>
+              <td>Swap P-256 for P-384 + SHA-384 in WebCrypto and Node.</td>
+              <td><span class="chip chip--keep">Kept</span> Immediate, native, invisible to users.</td>
+            </tr>
+            <tr>
+              <td>2 · Pure ML-DSA</td>
+              <td>Replace ECDSA with ML-DSA-65 only.</td>
+              <td><span class="chip chip--drop">Dropped</span> Loses the non-extractable key in the browser.</td>
+            </tr>
+            <tr>
+              <td>3 · Hybrid signature</td>
+              <td>P-384 and ML-DSA-65 sign every challenge; both must verify.</td>
+              <td><span class="chip chip--keep">Kept</span> The long-term target.</td>
+            </tr>
+            <tr>
+              <td>4 · SLH-DSA</td>
+              <td>Hash-based signatures (FIPS 205), no lattice assumptions.</td>
+              <td><span class="chip chip--drop">Dropped</span> Signatures of 8–17 KB and slow on cheap phones, for 5-minute sessions.</td>
+            </tr>
+            <tr>
+              <td>5 · Silent rotation</td>
+              <td>The old key signs off the new one on next contact, same identity.</td>
+              <td><span class="chip chip--keep">Kept</span> Migrates every user without a single tap.</td>
+            </tr>
+            <tr>
+              <td>6 · Symmetric hardening</td>
+              <td>256-bit IDs, HMAC-SHA384, versioned pepper ring.</td>
+              <td><span class="chip chip--keep">Kept</span> Cheap margin for the database.</td>
+            </tr>
+            <tr>
+              <td>7 · Symmetric ratchet</td>
+              <td>Agree a shared secret once, then authenticate with HMAC only.</td>
+              <td><span class="chip chip--drop">Dropped</span> Puts device secrets back in the database, against the core principle.</td>
+            </tr>
+            <tr>
+              <td>8 · Hybrid recovery</td>
+              <td>Synced passkey preferring ES384, plus a 256-bit recovery code under Argon2id.</td>
+              <td><span class="chip chip--keep">Kept</span> One tap for most users, a quantum-safe fallback for the rest.</td>
+            </tr>
+            <tr>
+              <td>9 · Short challenges</td>
+              <td>30-second challenges, context-bound signature, lockout after failures.</td>
+              <td><span class="chip chip--adapt">Adapted</span> Kept as anti-replay and anti-abuse, not as a quantum defence (see below).</td>
+            </tr>
+            <tr>
+              <td>10 · Crypto inventory</td>
+              <td>Admin dashboard: devices per algorithm, migration status, minimum accepted algorithm.</td>
+              <td><span class="chip chip--keep">Kept</span> You can't migrate what you can't count.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ed-callout">
+        <span class="ed-callout__title">An honest limit: short windows don't stop Shor</span>
+        <p>
+          A 30-second challenge stops replay and brute force. It does not stop a
+          quantum attacker, who would work offline on the <em>public key</em>,
+          which lives for months, and then sign any future challenge in
+          milliseconds. Only a post-quantum signature closes that door, which is
+          why phase 3 exists.
+        </p>
+      </div>
+
+      <!-- Phases -->
+      <h3 style="margin-top:4rem;">Three phases</h3>
+      <div class="ed-flow" style="margin-top:2rem;">
+
+        <div class="ed-flow__step">
+          <div class="ed-flow__num">01</div>
+          <div>
+            <span class="ed-flow__title">Stronger classical lock, zero new libraries</span>
+            <p class="ed-flow__body">
+              New devices register with <code>v2:p384</code>; <code>v2:p256</code>
+              stays accepted while devices migrate. A <code>rotate</code> endpoint lets
+              each phone switch keys on its next session, keeping the same identity
+              and history. IDs move to 256 bits, hashes to HMAC-SHA384 with a
+              versioned pepper ring, challenges to 30 seconds with lockout after
+              five bad signatures. The admin dashboard shows the
+              P-256 → P-384 migration live.
+            </p>
+          </div>
+        </div>
+
+        <div class="ed-flow__step">
+          <div class="ed-flow__num">02</div>
+          <div>
+            <span class="ed-flow__title">One-tap recovery</span>
+            <p class="ed-flow__body">
+              A root identity ties together all the device keys of one user.
+              A skippable prompt creates the synced passkey (ES384 when the keychain
+              supports it, otherwise its default), "I've used the app before" restores
+              it on a new phone, and an optional recovery code covers ecosystem
+              switches. Forget-me erases the whole root identity.
+            </p>
+          </div>
+        </div>
+
+        <div class="ed-flow__step">
+          <div class="ed-flow__num">03</div>
+          <div>
+            <span class="ed-flow__title">Hybrid post-quantum signatures</span>
+            <p class="ed-flow__body">
+              A pure TypeScript ML-DSA-65 implementation, no fragile native binaries,
+              runs on both client and server. Devices hold two keys and send two
+              signatures; a session opens only if both verify. Rollout sits behind a
+              flag, reuses the phase 1 rotation engine, and is tracked from the
+              dashboard until <code>v2</code> can be switched off.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="ed-callout">
+        <span class="ed-callout__title">The plan, in one paragraph</span>
+        <p>
+          First, a thicker lock that every phone fits by itself the next time it
+          opens the app. Then a spare key in the user's own keychain, so a new
+          phone isn't a fresh start. Finally, a second lock of a completely
+          different kind beside the first: to get in, an attacker would need to
+          break both, with mathematics that doesn't help with the other.
         </p>
       </div>
 
@@ -1180,6 +1479,16 @@
 
             <div class="ed-timeline__item">
               <div class="ed-timeline__dot"></div>
+              <span class="ed-timeline__year">2027</span>
+              <div class="ed-timeline__title">P-384, recovery, hybrid PQ</div>
+              <p class="ed-timeline__desc">
+                Silent rotation to P-384, one-tap passkey recovery,
+                then hybrid P-384 + ML-DSA-65 signatures.
+              </p>
+            </div>
+
+            <div class="ed-timeline__item">
+              <div class="ed-timeline__dot"></div>
               <span class="ed-timeline__year">2028</span>
               <div class="ed-timeline__title">On-device behavioral trust</div>
               <p class="ed-timeline__desc">
@@ -1193,8 +1502,8 @@
               <span class="ed-timeline__year">2030+</span>
               <div class="ed-timeline__title">Post-quantum & ambient</div>
               <p class="ed-timeline__desc">
-                Post-quantum signatures become the default;
-                identity is contextual, distributed and invisible.
+                NIST deprecates 256-bit curves after 2030. Classical
+                keys retired; identity is contextual, distributed and invisible.
               </p>
             </div>
 
