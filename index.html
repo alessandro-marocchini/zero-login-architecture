@@ -286,6 +286,177 @@
     }
     .alg-step--target .alg-step__when { color: var(--accent); }
     .alg-step p { margin: .6rem 0 0; color: var(--text-muted); font-size: .92rem; line-height: 1.6; }
+
+    /* ── LANGUAGE TOGGLE ── */
+    .ed-lang-toggle {
+      font-family: var(--font-mono);
+      font-size: .66rem;
+      letter-spacing: .1em;
+      padding: .35rem .6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+    }
+    .ed-lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ══════════════════════════════════════════════
+       FOR DUMMIES WIDGET
+    ══════════════════════════════════════════════ */
+    .zl-widget {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+    @media (max-width: 720px) { .zl-widget { padding: 1.2rem; } }
+    .zl-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+    .zl-tab {
+      font-family: var(--font-mono);
+      font-size: .64rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .55rem .9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: border-color .2s, color .2s;
+    }
+    .zl-tab:hover { color: var(--text); }
+    .zl-tab[aria-selected="true"] { border-color: var(--accent); color: var(--accent); }
+
+    .zl-stage {
+      display: grid;
+      grid-template-columns: 130px 1fr 130px;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.5rem 0 2rem;
+    }
+    @media (max-width: 720px) { .zl-stage { grid-template-columns: 80px 1fr 80px; gap: .5rem; } }
+    .zl-actor { text-align: center; }
+    .zl-actor__icon { font-size: 2.6rem; display: block; line-height: 1.2; }
+    .zl-actor__name {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: .6rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-top: .4rem;
+    }
+    .zl-badge {
+      display: inline-block;
+      margin-top: .6rem;
+      font-size: .72rem;
+      line-height: 1.3;
+      padding: .25rem .6rem;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity .35s, transform .35s;
+    }
+    .zl-badge.is-on { opacity: 1; transform: none; }
+
+    .zl-wire { position: relative; height: 64px; }
+    .zl-wire::before {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; top: 50%;
+      border-top: 1px dashed var(--border);
+    }
+    .zl-packet {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 92%;
+      text-align: center;
+      font-size: .78rem;
+      line-height: 1.3;
+      padding: .4rem .8rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--surface-2);
+      color: var(--text);
+      opacity: 0;
+    }
+    .zl-packet.go-right { animation: zlRight 1.3s ease forwards; }
+    .zl-packet.go-left  { animation: zlLeft 1.3s ease forwards; }
+    @keyframes zlRight {
+      0%   { left: 20%; opacity: 0; }
+      25%  { opacity: 1; }
+      100% { left: 62%; opacity: 1; }
+    }
+    @keyframes zlLeft {
+      0%   { left: 80%; opacity: 0; }
+      25%  { opacity: 1; }
+      100% { left: 38%; opacity: 1; }
+    }
+    .zl-arrow {
+      position: absolute;
+      top: calc(50% + 22px);
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: .9rem;
+      color: var(--accent);
+      opacity: .7;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .zl-packet.go-right, .zl-packet.go-left { animation: none; opacity: 1; left: 50%; }
+    }
+
+    .zl-caption { border-top: 1px solid var(--border); padding-top: 1.5rem; min-height: 10rem; }
+    .zl-step-count {
+      font-family: var(--font-mono);
+      font-size: .62rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .zl-caption h4 { margin: .5rem 0 .6rem; font-size: 1.25rem; }
+    .zl-caption p { margin: 0; color: var(--text-muted); line-height: 1.65; }
+    .zl-caption .zl-analogy { margin-top: .8rem; font-style: italic; color: var(--text-dim); }
+
+    .zl-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .zl-btn {
+      font-family: var(--font-mono);
+      font-size: .66rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .6rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .zl-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .zl-btn:disabled { opacity: .35; cursor: default; }
+    .zl-btn--primary { border-color: var(--accent); color: var(--accent); }
+    .zl-dots { display: flex; gap: .4rem; }
+    .zl-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+    .zl-dot.is-on { background: var(--accent); }
   </style>
 </head>
 
@@ -303,6 +474,15 @@
       <li><a href="#security">Security</a></li>
       <li><a href="#crypto-agility">Crypto</a></li>
       <li><a href="#post-quantum">Post-Quantum</a></li>
+      <li><a href="#for-dummies">For Dummies</a></li>
+      <li>
+        <button
+          class="ed-lang-toggle"
+          id="langToggle"
+          aria-label="Leggi in italiano"
+          title="Leggi in italiano"
+        >IT</button>
+      </li>
       <li><a href="#future">Future</a></li>
       <li>
         <button
