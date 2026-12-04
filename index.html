@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zero Login Architecture</title>
+  <title data-i18n="k1">Zero Login Architecture</title>
 
   <!-- Google Fonts — caricato qui in HTML, più affidabile di @import in CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -399,16 +399,6 @@
       25%  { opacity: 1; }
       100% { left: 38%; opacity: 1; }
     }
-    .zl-arrow {
-      position: absolute;
-      top: calc(50% + 22px);
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: var(--font-mono);
-      font-size: .9rem;
-      color: var(--accent);
-      opacity: .7;
-    }
     @media (prefers-reduced-motion: reduce) {
       .zl-packet.go-right, .zl-packet.go-left { animation: none; opacity: 1; left: 50%; }
     }
@@ -468,13 +458,13 @@
   <nav class="ed-nav">
     <a href="#" class="ed-nav__logo">Zero Login</a>
     <ul class="ed-nav__links">
-      <li><a href="#why">Why</a></li>
-      <li><a href="#architecture">Architecture</a></li>
-      <li><a href="#recovery">Recovery</a></li>
-      <li><a href="#security">Security</a></li>
-      <li><a href="#crypto-agility">Crypto</a></li>
-      <li><a href="#post-quantum">Post-Quantum</a></li>
-      <li><a href="#for-dummies">For Dummies</a></li>
+      <li data-i18n="k2"><a href="#why">Why</a></li>
+      <li data-i18n="k3"><a href="#architecture">Architecture</a></li>
+      <li data-i18n="k4"><a href="#recovery">Recovery</a></li>
+      <li data-i18n="k5"><a href="#security">Security</a></li>
+      <li data-i18n="k6"><a href="#crypto-agility">Crypto</a></li>
+      <li data-i18n="k7"><a href="#post-quantum">Post-Quantum</a></li>
+      <li data-i18n="k8"><a href="#for-dummies">For Dummies</a></li>
       <li>
         <button
           class="ed-lang-toggle"
@@ -483,7 +473,7 @@
           title="Leggi in italiano"
         >IT</button>
       </li>
-      <li><a href="#future">Future</a></li>
+      <li data-i18n="k9"><a href="#future">Future</a></li>
       <li>
         <button
           class="ed-theme-toggle"
@@ -516,15 +506,15 @@
 
     <div class="ed-hero__content container">
 
-      <div class="ed-hero__kicker">
+      <div data-i18n="k10" class="ed-hero__kicker">
         Security Architecture &nbsp;/&nbsp; Editorial
       </div>
 
-      <h1 class="ed-hero__title">
+      <h1 data-i18n="k11" class="ed-hero__title">
         Zero Login<br />Architecture
       </h1>
 
-      <p class="ed-hero__subtitle">
+      <p data-i18n="k12" class="ed-hero__subtitle">
         Designing a frictionless authentication system
         for modern privacy&#8209;first applications.
       </p>
@@ -551,24 +541,24 @@
 
         <!-- Testo -->
         <div>
-          <span class="section-number">01 — Business Case</span>
+          <span data-i18n="k13" class="section-number">01 — Business Case</span>
 
-          <h2>Why removing login dramatically improves adoption</h2>
+          <h2 data-i18n="k14">Why removing login dramatically improves adoption</h2>
 
-          <p class="lead">
+          <p data-i18n="k15" class="lead">
             In mobile ecosystems, friction kills retention.
             Traditional onboarding introduces cognitive load
             <em>before</em> the user experiences any value.
           </p>
 
-          <p>
+          <p data-i18n="k16">
             Research consistently shows that every additional step
             in an onboarding flow reduces conversion by 10–20%.
             For a travel app relying on spontaneous discovery,
             this cost is catastrophic.
           </p>
 
-          <p>
+          <p data-i18n="k17">
             Travelguidehub removes authentication entirely,
             replacing persistent accounts with
             <strong>anonymous device-bound identities</strong> —
@@ -579,11 +569,11 @@
           <div class="ed-stats" style="margin-top: 3rem;">
             <div class="ed-stat">
               <span class="ed-stat__number">–34%</span>
-              <span class="ed-stat__label">Drop-off after login step</span>
+              <span data-i18n="k18" class="ed-stat__label">Drop-off after login step</span>
             </div>
             <div class="ed-stat">
               <span class="ed-stat__number">+2.4×</span>
-              <span class="ed-stat__label">Retention with zero-friction onboarding</span>
+              <span data-i18n="k19" class="ed-stat__label">Retention with zero-friction onboarding</span>
             </div>
           </div>
         </div>
@@ -608,7 +598,7 @@
   ═══════════════════════════════════════════════ -->
   <section class="ed-quote-section">
     <div class="container">
-      <blockquote>
+      <blockquote data-i18n="k20">
         "The best authentication
         experience is the one
         users never notice."
@@ -623,16 +613,16 @@
   <section class="ed-section ed-section--dark">
     <div class="container">
 
-      <span class="section-number">01.5 — Evolution</span>
-      <h2>From passwords to invisible identity</h2>
-      <p>
+      <span data-i18n="k21" class="section-number">01.5 — Evolution</span>
+      <h2 data-i18n="k22">From passwords to invisible identity</h2>
+      <p data-i18n="k23">
         Authentication has evolved from shared secrets to contextual,
         ambient systems that don't require user action at all.
       </p>
 
       <!-- INFOGRAFICA SVG — Timeline orizzontale -->
       <div class="ed-infographic" style="margin-top:3rem;">
-        <div class="ed-infographic__title">Authentication Evolution Timeline</div>
+        <div data-i18n="k24" class="ed-infographic__title">Authentication Evolution Timeline</div>
 
         <svg class="svg-timeline"
           viewBox="0 0 900 200"
@@ -646,8 +636,8 @@
           <!-- ERA 1: Password -->
           <circle cx="120" cy="100" r="8" stroke-width="1"/>
           <text x="120" y="76" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" letter-spacing="1">2000</text>
-          <text x="120" y="130" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" letter-spacing="0.5" class="svg-label">Password</text>
-          <text x="120" y="144" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9">Username + secret</text>
+          <text data-i18n="k25" x="120" y="130" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" letter-spacing="0.5" class="svg-label">Password</text>
+          <text data-i18n="k26" x="120" y="144" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9">Username + secret</text>
 
           <!-- Connettore -->
           <line x1="128" y1="100" x2="262" y2="100" stroke-width="1" stroke-dasharray="4 3"/>
@@ -655,8 +645,8 @@
           <!-- ERA 2: MFA -->
           <circle cx="270" cy="100" r="8" stroke-width="1"/>
           <text x="270" y="76" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" letter-spacing="1">2012</text>
-          <text x="270" y="130" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" letter-spacing="0.5" class="svg-label">MFA / 2FA</text>
-          <text x="270" y="144" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9">Password + token</text>
+          <text data-i18n="k27" x="270" y="130" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" letter-spacing="0.5" class="svg-label">MFA / 2FA</text>
+          <text data-i18n="k28" x="270" y="144" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9">Password + token</text>
 
           <!-- Connettore -->
           <line x1="278" y1="100" x2="412" y2="100" stroke-width="1" stroke-dasharray="4 3"/>
@@ -664,8 +654,8 @@
           <!-- ERA 3: SSO -->
           <circle cx="420" cy="100" r="8" stroke-width="1"/>
           <text x="420" y="76" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" letter-spacing="1">2018</text>
-          <text x="420" y="130" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" letter-spacing="0.5" class="svg-label">SSO / OAuth</text>
-          <text x="420" y="144" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9">Federated identity</text>
+          <text data-i18n="k29" x="420" y="130" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" letter-spacing="0.5" class="svg-label">SSO / OAuth</text>
+          <text data-i18n="k30" x="420" y="144" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9">Federated identity</text>
 
           <!-- Connettore -->
           <line x1="428" y1="100" x2="562" y2="100" stroke-width="1" stroke-dasharray="4 3"/>
@@ -673,8 +663,8 @@
           <!-- ERA 4: Passkeys -->
           <circle cx="570" cy="100" r="8" stroke-width="1"/>
           <text x="570" y="76" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" letter-spacing="1">2023</text>
-          <text x="570" y="130" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" letter-spacing="0.5" class="svg-label">Passkeys</text>
-          <text x="570" y="144" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9">Biometric cryptography</text>
+          <text data-i18n="k31" x="570" y="130" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" letter-spacing="0.5" class="svg-label">Passkeys</text>
+          <text data-i18n="k32" x="570" y="144" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9">Biometric cryptography</text>
 
           <!-- Connettore accentuato → Zero Login -->
           <line x1="578" y1="100" x2="762" y2="100" class="svg-connector-accent" stroke-width="1"/>
@@ -686,12 +676,12 @@
           <circle cx="770" cy="100" r="22" class="svg-active-ring" stroke-width="0.5"/>
 
           <text x="770" y="72" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" letter-spacing="1" class="svg-active-year">2026 →</text>
-          <text x="770" y="130" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" letter-spacing="0.5" class="svg-active-name">Zero Login</text>
-          <text x="770" y="144" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" class="svg-label">Device-bound anonymous</text>
+          <text data-i18n="k33" x="770" y="130" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" letter-spacing="0.5" class="svg-active-name">Zero Login</text>
+          <text data-i18n="k34" x="770" y="144" text-anchor="middle" font-family="Outfit,sans-serif" font-size="9" class="svg-label">Device-bound anonymous</text>
 
           <!-- Badge NOW -->
           <rect x="737" y="52" width="66" height="14" rx="3" class="svg-active-badge"/>
-          <text x="770" y="62" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" letter-spacing="1" class="svg-active-badge-text">NOW</text>
+          <text data-i18n="k35" x="770" y="62" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" letter-spacing="1" class="svg-active-badge-text">NOW</text>
         </svg>
       </div>
 
@@ -704,17 +694,17 @@
   <section id="architecture" class="ed-section">
     <div class="container">
 
-      <span class="section-number">02 — Architecture</span>
-      <h2>Device-Bound Identity</h2>
+      <span data-i18n="k36" class="section-number">02 — Architecture</span>
+      <h2 data-i18n="k37">Device-Bound Identity</h2>
 
-      <p class="lead">
+      <p data-i18n="k38" class="lead">
         The app never asks who you are. Instead, the phone itself
         becomes the credential: it holds a private key that never
         leaves the device, and proves it is "the same phone as before"
         by signing a fresh challenge every time it connects.
       </p>
 
-      <p>
+      <p data-i18n="k39">
         Think of it as a wax seal rather than a password. A password
         is a secret you have to send to the server, so it can be
         intercepted, guessed or leaked. A seal stays in your hand;
@@ -726,32 +716,32 @@
       <div class="ed-stats">
         <div class="ed-stat">
           <span class="ed-stat__number">0</span>
-          <span class="ed-stat__label">Passwords, emails or phone numbers</span>
+          <span data-i18n="k40" class="ed-stat__label">Passwords, emails or phone numbers</span>
         </div>
         <div class="ed-stat">
-          <span class="ed-stat__number">128&nbsp;→&nbsp;256&#8209;bit</span>
-          <span class="ed-stat__label">Random identity, not derived from device data</span>
+          <span data-i18n="k41" class="ed-stat__number">128&nbsp;→&nbsp;256&#8209;bit</span>
+          <span data-i18n="k42" class="ed-stat__label">Random identity, not derived from device data</span>
         </div>
         <div class="ed-stat">
           <span class="ed-stat__number">0</span>
-          <span class="ed-stat__label">Secrets sent over the network</span>
+          <span data-i18n="k43" class="ed-stat__label">Secrets sent over the network</span>
         </div>
         <div class="ed-stat">
-          <span class="ed-stat__number">v1 → v3</span>
-          <span class="ed-stat__label">Versioned, crypto-agile format, post-quantum on the roadmap</span>
+          <span data-i18n="k44" class="ed-stat__number">v1 → v3</span>
+          <span data-i18n="k45" class="ed-stat__label">Versioned, crypto-agile format, post-quantum on the roadmap</span>
         </div>
       </div>
 
       <!-- INFOGRAFICA — Architettura verticale -->
       <div class="ed-infographic">
-        <div class="ed-infographic__title">Identity Lifecycle</div>
+        <div data-i18n="k46" class="ed-infographic__title">Identity Lifecycle</div>
         <div style="max-width:480px; margin: 0 auto;">
 
           <div class="arch-node">
             <span class="arch-node__icon">🔐</span>
             <div>
-              <span class="arch-node__label">Key pair in secure hardware</span>
-              <span class="arch-node__sub">Secure Enclave · StrongBox · WebCrypto (non-extractable)</span>
+              <span data-i18n="k47" class="arch-node__label">Key pair in secure hardware</span>
+              <span data-i18n="k48" class="arch-node__sub">Secure Enclave · StrongBox · WebCrypto (non-extractable)</span>
             </div>
           </div>
 
@@ -760,8 +750,8 @@
           <div class="arch-node">
             <span class="arch-node__icon">📮</span>
             <div>
-              <span class="arch-node__label">Register public key</span>
-              <span class="arch-node__sub">Server assigns a random 128-bit ID</span>
+              <span data-i18n="k49" class="arch-node__label">Register public key</span>
+              <span data-i18n="k50" class="arch-node__sub">Server assigns a random 128-bit ID</span>
             </div>
           </div>
 
@@ -770,8 +760,8 @@
           <div class="arch-node">
             <span class="arch-node__icon">✍️</span>
             <div>
-              <span class="arch-node__label">Sign a fresh challenge</span>
-              <span class="arch-node__sub">Proof of possession on every session</span>
+              <span data-i18n="k51" class="arch-node__label">Sign a fresh challenge</span>
+              <span data-i18n="k52" class="arch-node__sub">Proof of possession on every session</span>
             </div>
           </div>
 
@@ -780,8 +770,8 @@
           <div class="arch-node" style="border-color: var(--accent); border-width: 2px;">
             <span class="arch-node__icon">🎫</span>
             <div>
-              <span class="arch-node__label" style="color:var(--accent)">Short-lived session token</span>
-              <span class="arch-node__sub">Minutes, bound to the key · No email · No password</span>
+              <span data-i18n="k53" class="arch-node__label" style="color:var(--accent)">Short-lived session token</span>
+              <span data-i18n="k54" class="arch-node__sub">Minutes, bound to the key · No email · No password</span>
             </div>
           </div>
 
@@ -794,8 +784,8 @@
         <div class="ed-flow__step">
           <div class="ed-flow__num">01</div>
           <div>
-            <span class="ed-flow__title">Create a key the phone can't give away</span>
-            <p class="ed-flow__body">
+            <span data-i18n="k55" class="ed-flow__title">Create a key the phone can't give away</span>
+            <p data-i18n="k56" class="ed-flow__body">
               On first launch the app generates a key pair inside the
               device's secure hardware. The private half is marked
               non-exportable: not even the app itself can read it out.
@@ -806,8 +796,8 @@
         <div class="ed-flow__step">
           <div class="ed-flow__num">02</div>
           <div>
-            <span class="ed-flow__title">Register only the public half</span>
-            <p class="ed-flow__body">
+            <span data-i18n="k57" class="ed-flow__title">Register only the public half</span>
+            <p data-i18n="k58" class="ed-flow__body">
               The server stores the public key and gives it a random
               identifier. Nothing about the device (hardware IDs,
               timestamps) goes into that identifier, so it can't be
@@ -819,8 +809,8 @@
         <div class="ed-flow__step">
           <div class="ed-flow__num">03</div>
           <div>
-            <span class="ed-flow__title">Prove possession, every time</span>
-            <p class="ed-flow__body">
+            <span data-i18n="k59" class="ed-flow__title">Prove possession, every time</span>
+            <p data-i18n="k60" class="ed-flow__body">
               To open a session the server sends a one-time challenge,
               the device signs it, the server verifies the signature and
               issues a token that expires within minutes.
@@ -831,8 +821,8 @@
         <div class="ed-flow__step">
           <div class="ed-flow__num">04</div>
           <div>
-            <span class="ed-flow__title">Store less, even on the server</span>
-            <p class="ed-flow__body">
+            <span data-i18n="k61" class="ed-flow__title">Store less, even on the server</span>
+            <p data-i18n="k62" class="ed-flow__body">
               The database keeps a keyed hash of the identifier
               (HMAC with a server-side "pepper" held in a key vault).
               A stolen database dump contains nothing an attacker can replay.
@@ -867,31 +857,31 @@
       <!-- v1 vs v2 -->
       <div class="ed-compare">
         <div class="ed-compare__card">
-          <span class="ed-compare__tag">v1 — First iteration</span>
-          <h3>A hash that identifies</h3>
+          <span data-i18n="k63" class="ed-compare__tag">v1 — First iteration</span>
+          <h3 data-i18n="k64">A hash that identifies</h3>
           <ul>
-            <li><code>sha256(deviceId + Date.now())</code>, truncated to 16 chars</li>
-            <li>Whoever knows the string <em>is</em> the user (bearer identifier)</li>
-            <li>Inputs are predictable, so "irreversible" depends on luck</li>
-            <li>64 bits: tight margin against brute force</li>
+            <li data-i18n="k65"><code>sha256(deviceId + Date.now())</code>, truncated to 16 chars</li>
+            <li data-i18n="k66">Whoever knows the string <em>is</em> the user (bearer identifier)</li>
+            <li data-i18n="k67">Inputs are predictable, so "irreversible" depends on luck</li>
+            <li data-i18n="k68">64 bits: tight margin against brute force</li>
           </ul>
         </div>
         <div class="ed-compare__card ed-compare__card--new">
-          <span class="ed-compare__tag">v2 — Current</span>
-          <h3>A key that proves</h3>
+          <span data-i18n="k69" class="ed-compare__tag">v2 — Current</span>
+          <h3 data-i18n="k70">A key that proves</h3>
           <ul>
-            <li>Private key locked in secure hardware</li>
-            <li>A leaked ID is useless without the device</li>
-            <li>Random 128-bit identifiers, nothing derived from the device</li>
-            <li>Algorithm version stored with every key</li>
+            <li data-i18n="k71">Private key locked in secure hardware</li>
+            <li data-i18n="k72">A leaked ID is useless without the device</li>
+            <li data-i18n="k73">Random 128-bit identifiers, nothing derived from the device</li>
+            <li data-i18n="k74">Algorithm version stored with every key</li>
           </ul>
         </div>
       </div>
 
       <!-- Callout -->
       <div class="ed-callout">
-        <span class="ed-callout__title">Privacy by design — what it does and doesn't mean</span>
-        <p>
+        <span data-i18n="k75" class="ed-callout__title">Privacy by design — what it does and doesn't mean</span>
+        <p data-i18n="k76">
           A reinstall creates a brand-new key and a brand-new identity, and
           the two are never linked: cross-installation correlation is
           prevented <strong>by architecture</strong>, not only by policy.
@@ -911,16 +901,16 @@
   <section id="recovery" class="ed-section ed-section--surface">
     <div class="container">
 
-      <span class="section-number">02.5 — Recovery</span>
-      <h2>Changing phone without losing anything</h2>
+      <span data-i18n="k77" class="section-number">02.5 — Recovery</span>
+      <h2 data-i18n="k78">Changing phone without losing anything</h2>
 
-      <p class="lead">
+      <p data-i18n="k79" class="lead">
         A key that can't leave the phone is what makes Zero Login secure,
         and also its obvious weak spot: lose the phone, lose the identity.
         The answer is a spare key, created on day one with a single touch.
       </p>
 
-      <p>
+      <p data-i18n="k80">
         Think of house keys that can't be duplicated. You keep one in
         your pocket for every day, and a spare with someone you trust.
         Here the "someone" is the keychain the user already has:
@@ -930,49 +920,49 @@
       <!-- Two keys -->
       <div class="ed-compare">
         <div class="ed-compare__card">
-          <span class="ed-compare__tag">Everyday key</span>
-          <h3>Locked in the phone</h3>
+          <span data-i18n="k81" class="ed-compare__tag">Everyday key</span>
+          <h3 data-i18n="k82">Locked in the phone</h3>
           <ul>
-            <li>Hardware-bound, non-exportable</li>
-            <li>Opens every session, silently</li>
-            <li>Lost together with the phone, by design</li>
+            <li data-i18n="k83">Hardware-bound, non-exportable</li>
+            <li data-i18n="k84">Opens every session, silently</li>
+            <li data-i18n="k85">Lost together with the phone, by design</li>
           </ul>
         </div>
         <div class="ed-compare__card ed-compare__card--new">
-          <span class="ed-compare__tag">Spare key</span>
-          <h3>A synced passkey</h3>
+          <span data-i18n="k86" class="ed-compare__tag">Spare key</span>
+          <h3 data-i18n="k87">A synced passkey</h3>
           <ul>
-            <li>Created at first launch with a fingerprint</li>
-            <li>End-to-end encrypted in the user's Apple or Google keychain</li>
-            <li>Used only to enrol a new phone</li>
-            <li>Bound to a random 256-bit root ID: no name, no email</li>
-            <li>Requests P-384 (ES384) first, falls back to what the keychain supports</li>
+            <li data-i18n="k88">Created at first launch with a fingerprint</li>
+            <li data-i18n="k89">End-to-end encrypted in the user's Apple or Google keychain</li>
+            <li data-i18n="k90">Used only to enrol a new phone</li>
+            <li data-i18n="k91">Bound to a random 256-bit root ID: no name, no email</li>
+            <li data-i18n="k92">Requests P-384 (ES384) first, falls back to what the keychain supports</li>
           </ul>
         </div>
       </div>
 
       <!-- Onboarding -->
       <div class="ed-callout" style="margin-top:3rem;">
-        <span class="ed-callout__title">First launch, as the user sees it</span>
-        <p>
+        <span data-i18n="k93" class="ed-callout__title">First launch, as the user sees it</span>
+        <p data-i18n="k94">
           <strong>Welcome. No sign-up needed.</strong><br />
           Confirm with your fingerprint to keep your trips safe even if you change phone.<br />
           <strong>[ Continue with fingerprint ]</strong> &nbsp;·&nbsp; <em>Skip</em>
         </p>
-        <p style="margin-top:.8rem;">
+        <p data-i18n="k95" style="margin-top:.8rem;">
           One touch, no typing. Phones without a fingerprint sensor fall back
           to their own unlock method (face or PIN), handled by the operating system.
         </p>
       </div>
 
       <!-- Lost phone -->
-      <h3 style="margin-top:4rem;">Lost phone: three steps</h3>
+      <h3 data-i18n="k96" style="margin-top:4rem;">Lost phone: three steps</h3>
       <div class="ed-flow" style="margin-top:2rem;">
         <div class="ed-flow__step">
           <div class="ed-flow__num">01</div>
           <div>
-            <span class="ed-flow__title">Set up the new phone as usual</span>
-            <p class="ed-flow__body">
+            <span data-i18n="k97" class="ed-flow__title">Set up the new phone as usual</span>
+            <p data-i18n="k98" class="ed-flow__body">
               Signing in to the Apple or Google account, which users do anyway
               for photos and contacts, brings the spare key along.
             </p>
@@ -981,8 +971,8 @@
         <div class="ed-flow__step">
           <div class="ed-flow__num">02</div>
           <div>
-            <span class="ed-flow__title">Tap "I've used the app before"</span>
-            <p class="ed-flow__body">
+            <span data-i18n="k99" class="ed-flow__title">Tap "I've used the app before"</span>
+            <p data-i18n="k100" class="ed-flow__body">
               A fingerprint unlocks the spare key, which signs a server challenge:
               "it's still me".
             </p>
@@ -991,8 +981,8 @@
         <div class="ed-flow__step">
           <div class="ed-flow__num">03</div>
           <div>
-            <span class="ed-flow__title">New everyday key, old one revoked</span>
-            <p class="ed-flow__body">
+            <span data-i18n="k101" class="ed-flow__title">New everyday key, old one revoked</span>
+            <p data-i18n="k102" class="ed-flow__body">
               The new phone creates its own hardware key. The server links it to
               the same identity and switches off the lost phone's key: whoever
               finds it can't do anything.
@@ -1002,8 +992,8 @@
       </div>
 
       <!-- Old phone in hand -->
-      <h3 style="margin-top:4rem;">New phone, old one still in hand</h3>
-      <p>
+      <h3 data-i18n="k103" style="margin-top:4rem;">New phone, old one still in hand</h3>
+      <p data-i18n="k104">
         The old phone can vouch for the new one through a QR code. A plain QR
         has a weakness, though: an attacker can trick the user into scanning
         <em>their</em> code, so the old phone vouches for the attacker's key.
@@ -1013,33 +1003,33 @@
       <div class="ed-tier-grid" style="margin-top:2rem;">
         <div class="ed-tier">
           <div class="ed-tier__icon">🔳</div>
-          <span class="ed-tier__name">Step 1</span>
-          <div class="ed-tier__title">QR with a session key</div>
-          <p class="ed-tier__desc">Single use, expires in two minutes, opens an encrypted channel.</p>
+          <span data-i18n="k105" class="ed-tier__name">Step 1</span>
+          <div data-i18n="k106" class="ed-tier__title">QR with a session key</div>
+          <p data-i18n="k107" class="ed-tier__desc">Single use, expires in two minutes, opens an encrypted channel.</p>
         </div>
         <div class="ed-tier ed-tier--featured">
           <div class="ed-tier__icon">📶</div>
-          <span class="ed-tier__name">Step 2</span>
-          <div class="ed-tier__title">Bluetooth proximity</div>
-          <p class="ed-tier__desc">The phones must be a few metres apart. A remote attacker can't fake it.</p>
+          <span data-i18n="k108" class="ed-tier__name">Step 2</span>
+          <div data-i18n="k109" class="ed-tier__title">Bluetooth proximity</div>
+          <p data-i18n="k110" class="ed-tier__desc">The phones must be a few metres apart. A remote attacker can't fake it.</p>
         </div>
         <div class="ed-tier">
           <div class="ed-tier__icon">👆</div>
-          <span class="ed-tier__name">Step 3</span>
-          <div class="ed-tier__title">Fingerprint on the old phone</div>
-          <p class="ed-tier__desc">A stolen, unlocked phone is not enough to approve a transfer.</p>
+          <span data-i18n="k111" class="ed-tier__name">Step 3</span>
+          <div data-i18n="k112" class="ed-tier__title">Fingerprint on the old phone</div>
+          <p data-i18n="k113" class="ed-tier__desc">A stolen, unlocked phone is not enough to approve a transfer.</p>
         </div>
         <div class="ed-tier">
           <div class="ed-tier__icon">🔔</div>
-          <span class="ed-tier__name">Step 4</span>
-          <div class="ed-tier__title">48-hour undo</div>
-          <p class="ed-tier__desc">"Your identity moved to a new phone. Wasn't you? Undo."</p>
+          <span data-i18n="k114" class="ed-tier__name">Step 4</span>
+          <div data-i18n="k115" class="ed-tier__title">48-hour undo</div>
+          <p data-i18n="k116" class="ed-tier__desc">"Your identity moved to a new phone. Wasn't you? Undo."</p>
         </div>
       </div>
 
       <div class="ed-callout">
-        <span class="ed-callout__title">Edge cases</span>
-        <p>
+        <span data-i18n="k117" class="ed-callout__title">Edge cases</span>
+        <p data-i18n="k118">
           <strong>Switching ecosystem after losing the phone</strong> (iPhone → Android):
           the Apple keychain doesn't reach Android, so settings offer an optional
           recovery code for users who move between platforms. The code carries
@@ -1073,16 +1063,16 @@
 
         <!-- Testo -->
         <div>
-          <span class="section-number">03 — Security</span>
+          <span data-i18n="k119" class="section-number">03 — Security</span>
 
-          <h2>Eliminating the authentication attack surface</h2>
+          <h2 data-i18n="k120">Eliminating the authentication attack surface</h2>
 
-          <p class="lead">
+          <p data-i18n="k121" class="lead">
             No passwords means no credential stuffing,
             no phishing pages and no secret worth stealing from the database.
           </p>
 
-          <p>
+          <p data-i18n="k122">
             The architecture embraces <strong>minimization</strong>:
             collect less, protect more. The server holds public keys,
             which are public by definition, and keyed hashes of identifiers.
@@ -1091,7 +1081,7 @@
 
           <!-- INFOGRAFICA — Confronto attack surface -->
           <div class="ed-infographic" style="margin-top:2.5rem; padding:2rem;">
-            <div class="ed-infographic__title">Attack Surface Comparison</div>
+            <div data-i18n="k123" class="ed-infographic__title">Attack Surface Comparison</div>
 
             <svg class="svg-attack"
               viewBox="0 0 460 160"
@@ -1100,38 +1090,38 @@
               aria-label="Attack surface comparison chart"
             >
               <!-- Label Traditional -->
-              <text x="0" y="14" font-family="DM Mono,monospace" font-size="8"
+              <text data-i18n="k124" x="0" y="14" font-family="DM Mono,monospace" font-size="8"
                     letter-spacing="1" class="svg-section-label-dark">TRADITIONAL</text>
 
               <!-- Barre Traditional -->
               <rect x="0" y="22" width="320" height="12" rx="2" class="svg-bg-bar"/>
               <rect x="0" y="22" width="310" height="12" rx="2" class="svg-bad-bar"/>
-              <text x="322" y="32" font-family="DM Mono,monospace" font-size="7" class="svg-bad-label">Credential theft</text>
+              <text data-i18n="k125" x="322" y="32" font-family="DM Mono,monospace" font-size="7" class="svg-bad-label">Credential theft</text>
 
               <rect x="0" y="40" width="320" height="12" rx="2" class="svg-bg-bar"/>
               <rect x="0" y="40" width="268" height="12" rx="2" class="svg-bad-bar" style="opacity:.65"/>
-              <text x="322" y="50" font-family="DM Mono,monospace" font-size="7" class="svg-attack">Phishing</text>
+              <text data-i18n="k126" x="322" y="50" font-family="DM Mono,monospace" font-size="7" class="svg-attack">Phishing</text>
 
               <rect x="0" y="58" width="320" height="12" rx="2" class="svg-bg-bar"/>
               <rect x="0" y="58" width="220" height="12" rx="2" class="svg-bad-bar" style="opacity:.45"/>
-              <text x="322" y="68" font-family="DM Mono,monospace" font-size="7" class="svg-attack">DB breach</text>
+              <text data-i18n="k127" x="322" y="68" font-family="DM Mono,monospace" font-size="7" class="svg-attack">DB breach</text>
 
               <!-- Separator -->
               <line x1="0" y1="86" x2="460" y2="86" stroke-width="1"/>
 
               <!-- Label Zero Login -->
-              <text x="0" y="100" font-family="DM Mono,monospace" font-size="8"
+              <text data-i18n="k128" x="0" y="100" font-family="DM Mono,monospace" font-size="8"
                     letter-spacing="1" class="svg-section-label-light">ZERO LOGIN</text>
 
               <rect x="0" y="108" width="320" height="12" rx="2" class="svg-good-bg"/>
-              <text x="8" y="118" font-family="DM Mono,monospace" font-size="7" class="svg-good-label">No credentials to steal</text>
+              <text data-i18n="k129" x="8" y="118" font-family="DM Mono,monospace" font-size="7" class="svg-good-label">No credentials to steal</text>
 
               <rect x="0" y="126" width="320" height="12" rx="2" class="svg-good-bg"/>
-              <text x="8" y="136" font-family="DM Mono,monospace" font-size="7" class="svg-attack">No login page to spoof</text>
+              <text data-i18n="k130" x="8" y="136" font-family="DM Mono,monospace" font-size="7" class="svg-attack">No login page to spoof</text>
 
               <rect x="0" y="144" width="320" height="12" rx="2" class="svg-good-bg"/>
               <rect x="0" y="144" width="14" height="12" rx="2" class="svg-good-bar"/>
-              <text x="322" y="154" font-family="DM Mono,monospace" font-size="7" class="svg-attack">Public keys only</text>
+              <text data-i18n="k131" x="322" y="154" font-family="DM Mono,monospace" font-size="7" class="svg-attack">Public keys only</text>
             </svg>
           </div>
 
@@ -1140,8 +1130,8 @@
       </div>
 
       <!-- Threat model -->
-      <h3 style="margin-top:5rem;">What can still go wrong — and how it's handled</h3>
-      <p>
+      <h3 data-i18n="k132" style="margin-top:5rem;">What can still go wrong — and how it's handled</h3>
+      <p data-i18n="k133">
         Removing the login removes a whole class of attacks, not all of them.
         An honest architecture names its remaining risks.
       </p>
@@ -1150,46 +1140,46 @@
         <table class="ed-table">
           <thead>
             <tr>
-              <th>Risk</th>
-              <th>In plain words</th>
-              <th>Mitigation</th>
+              <th data-i18n="k134">Risk</th>
+              <th data-i18n="k135">In plain words</th>
+              <th data-i18n="k136">Mitigation</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Leaked identifier</td>
-              <td>Someone copies the user's ID from a log or a request.</td>
-              <td>Useless on its own: every session requires a signature from the device key.</td>
+              <td data-i18n="k137">Leaked identifier</td>
+              <td data-i18n="k138">Someone copies the user's ID from a log or a request.</td>
+              <td data-i18n="k139">Useless on its own: every session requires a signature from the device key.</td>
             </tr>
             <tr>
-              <td>Fake accounts</td>
-              <td>Reinstalling is free, so one person can create thousands of identities.</td>
-              <td>Device attestation (App Attest, Play Integrity), rate limits per key, anonymous anti-abuse tokens.</td>
+              <td data-i18n="k140">Fake accounts</td>
+              <td data-i18n="k141">Reinstalling is free, so one person can create thousands of identities.</td>
+              <td data-i18n="k142">Device attestation (App Attest, Play Integrity), rate limits per key, anonymous anti-abuse tokens.</td>
             </tr>
             <tr>
-              <td>Compromised device</td>
-              <td>Malware on a rooted phone uses the key while it's there.</td>
-              <td>Hardware-backed keys can't be copied off the phone; attestation flags tampered devices; short tokens limit the damage.</td>
+              <td data-i18n="k143">Compromised device</td>
+              <td data-i18n="k144">Malware on a rooted phone uses the key while it's there.</td>
+              <td data-i18n="k145">Hardware-backed keys can't be copied off the phone; attestation flags tampered devices; short tokens limit the damage.</td>
             </tr>
             <tr>
-              <td>Lost or new phone</td>
-              <td>No account means nothing to recover by default.</td>
-              <td>Spare passkey created at first launch with a fingerprint; QR transfer with Bluetooth proximity when the old phone is at hand (see Recovery).</td>
+              <td data-i18n="k146">Lost or new phone</td>
+              <td data-i18n="k147">No account means nothing to recover by default.</td>
+              <td data-i18n="k148">Spare passkey created at first launch with a fingerprint; QR transfer with Bluetooth proximity when the old phone is at hand (see Recovery).</td>
             </tr>
             <tr>
-              <td>Revocation</td>
-              <td>A key must be switched off, by the user or by us.</td>
-              <td>Server-side key registry (active / revoked) and a "forget this device" endpoint, which also serves GDPR erasure. With recovery, "forget" applies to the whole root identity: every device key and passkey at once.</td>
+              <td data-i18n="k149">Revocation</td>
+              <td data-i18n="k150">A key must be switched off, by the user or by us.</td>
+              <td data-i18n="k151">Server-side key registry (active / revoked) and a "forget this device" endpoint, which also serves GDPR erasure. With recovery, "forget" applies to the whole root identity: every device key and passkey at once.</td>
             </tr>
             <tr>
-              <td>Quantum computer</td>
-              <td>A future machine could compute a private key from its public key.</td>
-              <td>Hybrid signature (P-384 + ML-DSA-65) on the roadmap; automatic key rotation; nothing encrypted to harvest, because signatures only prove a one-time challenge (see Post-Quantum).</td>
+              <td data-i18n="k152">Quantum computer</td>
+              <td data-i18n="k153">A future machine could compute a private key from its public key.</td>
+              <td data-i18n="k154">Hybrid signature (P-384 + ML-DSA-65) on the roadmap; automatic key rotation; nothing encrypted to harvest, because signatures only prove a one-time challenge (see Post-Quantum).</td>
             </tr>
             <tr>
-              <td>Brute-forced challenges</td>
-              <td>Someone hammers the session endpoint with forged signatures.</td>
-              <td>Single-use challenges valid for 30 seconds, signature bound to context, identity suspended after repeated failures.</td>
+              <td data-i18n="k155">Brute-forced challenges</td>
+              <td data-i18n="k156">Someone hammers the session endpoint with forged signatures.</td>
+              <td data-i18n="k157">Single-use challenges valid for 30 seconds, signature bound to context, identity suspended after repeated failures.</td>
             </tr>
           </tbody>
         </table>
@@ -1204,9 +1194,9 @@
   <section class="ed-section ed-section--surface">
     <div class="container">
 
-      <span class="section-number">03.5 — Trust Model</span>
-      <h2>Layered trust without credentials</h2>
-      <p>
+      <span data-i18n="k158" class="section-number">03.5 — Trust Model</span>
+      <h2 data-i18n="k159">Layered trust without credentials</h2>
+      <p data-i18n="k160">
         One cryptographic anchor, plus optional signals that adjust
         how much the system trusts a session. The anchor is mandatory;
         the signals are coarse, processed on the device where possible,
@@ -1217,9 +1207,9 @@
 
         <div class="ed-tier ed-tier--featured">
           <div class="ed-tier__icon">🔑</div>
-          <span class="ed-tier__name">Layer 1 · Anchor</span>
-          <div class="ed-tier__title">Device key</div>
-          <p class="ed-tier__desc">
+          <span data-i18n="k161" class="ed-tier__name">Layer 1 · Anchor</span>
+          <div data-i18n="k162" class="ed-tier__title">Device key</div>
+          <p data-i18n="k163" class="ed-tier__desc">
             Hardware-bound private key. Proves "same installation"
             on every session. A new one on every reinstall.
           </p>
@@ -1227,9 +1217,9 @@
 
         <div class="ed-tier">
           <div class="ed-tier__icon">🛡️</div>
-          <span class="ed-tier__name">Layer 2</span>
-          <div class="ed-tier__title">Integrity</div>
-          <p class="ed-tier__desc">
+          <span data-i18n="k164" class="ed-tier__name">Layer 2</span>
+          <div data-i18n="k165" class="ed-tier__title">Integrity</div>
+          <p data-i18n="k166" class="ed-tier__desc">
             Platform attestation confirms a genuine app
             on a genuine, untampered device.
           </p>
@@ -1237,9 +1227,9 @@
 
         <div class="ed-tier">
           <div class="ed-tier__icon">🌍</div>
-          <span class="ed-tier__name">Layer 3</span>
-          <div class="ed-tier__title">Context</div>
-          <p class="ed-tier__desc">
+          <span data-i18n="k167" class="ed-tier__name">Layer 3</span>
+          <div data-i18n="k168" class="ed-tier__title">Context</div>
+          <p data-i18n="k169" class="ed-tier__desc">
             Coarse signals (country, time of day) to spot anomalies.
             Never precise location, never stored long-term.
           </p>
@@ -1247,9 +1237,9 @@
 
         <div class="ed-tier">
           <div class="ed-tier__icon">🧬</div>
-          <span class="ed-tier__name">Layer 4</span>
-          <div class="ed-tier__title">Behavioral</div>
-          <p class="ed-tier__desc">
+          <span data-i18n="k170" class="ed-tier__name">Layer 4</span>
+          <div data-i18n="k171" class="ed-tier__title">Behavioral</div>
+          <p data-i18n="k172" class="ed-tier__desc">
             Usage patterns, evaluated on the device. Experimental:
             powerful, but it's also profiling, so it stays opt-in.
           </p>
@@ -1266,16 +1256,16 @@
   <section id="crypto-agility" class="ed-section ed-section--dark">
     <div class="container">
 
-      <span class="section-number">04 — Crypto-Agility</span>
-      <h2>Built to outlive its own algorithms</h2>
+      <span data-i18n="k173" class="section-number">04 — Crypto-Agility</span>
+      <h2 data-i18n="k174">Built to outlive its own algorithms</h2>
 
-      <p class="lead">
+      <p data-i18n="k175" class="lead">
         Every lock is eventually picked. The question is not
         <em>if</em> today's cryptography will weaken, but whether
         the system can change locks without changing the doors.
       </p>
 
-      <p>
+      <p data-i18n="k176">
         The most concrete threat is quantum computing. A sufficiently
         large quantum computer would break today's signature schemes
         (ECDSA, Ed25519), while hash functions like SHA-256 hold up well at full length.
@@ -1289,8 +1279,8 @@
         <div class="ed-flow__step">
           <div class="ed-flow__num">01</div>
           <div>
-            <span class="ed-flow__title">Every key says what it is</span>
-            <p class="ed-flow__body">
+            <span data-i18n="k177" class="ed-flow__title">Every key says what it is</span>
+            <p data-i18n="k178" class="ed-flow__body">
               Each stored key and identifier carries a version prefix
               (<code>v2:p256:…</code>). When an algorithm falls,
               we know exactly which records are affected.
@@ -1301,8 +1291,8 @@
         <div class="ed-flow__step">
           <div class="ed-flow__num">02</div>
           <div>
-            <span class="ed-flow__title">Migrate on next contact</span>
-            <p class="ed-flow__body">
+            <span data-i18n="k179" class="ed-flow__title">Migrate on next contact</span>
+            <p data-i18n="k180" class="ed-flow__body">
               Since identity lives on the device, migration is natural:
               the phone authenticates with its old key one last time
               and registers a new one. No user action, no downtime.
@@ -1313,8 +1303,8 @@
         <div class="ed-flow__step">
           <div class="ed-flow__num">03</div>
           <div>
-            <span class="ed-flow__title">A remote off-switch</span>
-            <p class="ed-flow__body">
+            <span data-i18n="k181" class="ed-flow__title">A remote off-switch</span>
+            <p data-i18n="k182" class="ed-flow__body">
               The list of accepted algorithms is server configuration.
               A deprecated one can be refused instantly, forcing
               rotation without shipping an app update.
@@ -1325,13 +1315,13 @@
         <div class="ed-flow__step">
           <div class="ed-flow__num">04</div>
           <div>
-            <span class="ed-flow__title">Hybrid, post-quantum ready</span>
-            <p class="ed-flow__body">
+            <span data-i18n="k183" class="ed-flow__title">Hybrid, post-quantum ready</span>
+            <p data-i18n="k184" class="ed-flow__body">
               Signatures can pair a classical algorithm with a
               post-quantum one (ML-DSA, NIST FIPS 204): an attacker
-              must break both. The concrete plan is in the next section. In transit, hybrid TLS key exchange
+              must break both. In transit, hybrid TLS key exchange
               (X25519 + ML-KEM) protects against traffic recorded
-              today and decrypted tomorrow.
+              today and decrypted tomorrow. The concrete plan is in the next section.
             </p>
           </div>
         </div>
@@ -1339,8 +1329,8 @@
         <div class="ed-flow__step">
           <div class="ed-flow__num">05</div>
           <div>
-            <span class="ed-flow__title">Short-lived everything</span>
-            <p class="ed-flow__body">
+            <span data-i18n="k185" class="ed-flow__title">Short-lived everything</span>
+            <p data-i18n="k186" class="ed-flow__body">
               Tokens last minutes, challenges seconds, session keys are
               ephemeral, and the server pepper rotates through a versioned
               key ring, so old hashes stay verifiable during the switch. A future break is worth
@@ -1352,8 +1342,8 @@
       </div>
 
       <div class="ed-callout">
-        <span class="ed-callout__title">The rule behind it</span>
-        <p>
+        <span data-i18n="k187" class="ed-callout__title">The rule behind it</span>
+        <p data-i18n="k188">
           No home-made cryptography. Platform APIs and audited libraries
           only, plus a living inventory of which algorithm is used where.
           When the standards move, the system follows.
@@ -1369,15 +1359,15 @@
   <section id="post-quantum" class="ed-section">
     <div class="container">
 
-      <span class="section-number">04.5 — Post-Quantum Roadmap</span>
-      <h2>Changing the locks, one door at a time</h2>
+      <span data-i18n="k189" class="section-number">04.5 — Post-Quantum Roadmap</span>
+      <h2 data-i18n="k190">Changing the locks, one door at a time</h2>
 
-      <p class="lead">
+      <p data-i18n="k191" class="lead">
         Crypto-agility was a promise. In late 2026 the standards moved,
         and this is the plan that keeps it.
       </p>
 
-      <p>
+      <p data-i18n="k192">
         NIST's final transition plan (IR&nbsp;8547, October 2026) now
         deprecates 256-bit elliptic curves such as P-256 after 2030, the same
         date as RSA-2048, and disallows every classical signature after 2035.
@@ -1387,64 +1377,64 @@
       </p>
 
       <!-- Audit -->
-      <h3 style="margin-top:4rem;">Where the current code stands</h3>
+      <h3 data-i18n="k193" style="margin-top:4rem;">Where the current code stands</h3>
       <div class="ed-table-wrap" style="margin-top:2rem;">
         <table class="ed-table">
           <thead>
             <tr>
-              <th>Component</th>
-              <th>Today</th>
-              <th>Verdict</th>
+              <th data-i18n="k194">Component</th>
+              <th data-i18n="k195">Today</th>
+              <th data-i18n="k196">Verdict</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Device signature</td>
-              <td>ECDSA P-256 + SHA-256 (<code>v2:p256</code>), non-extractable WebCrypto key in IndexedDB.</td>
-              <td><span class="chip chip--drop">Must change</span><br/>Hardware isolation is right; the curve is on NIST's deprecation list and falls to a quantum computer.</td>
+              <td data-i18n="k197">Device signature</td>
+              <td data-i18n="k198">ECDSA P-256 + SHA-256 (<code>v2:p256</code>), non-extractable WebCrypto key in IndexedDB.</td>
+              <td data-i18n="k199"><span class="chip chip--drop">Must change</span><br/>Hardware isolation is right; the curve is on NIST's deprecation list and falls to a quantum computer.</td>
             </tr>
             <tr>
-              <td>Identifiers</td>
-              <td>128-bit random IDs, stored as HMAC-SHA256 with a server pepper.</td>
-              <td><span class="chip chip--adapt">Strengthen</span><br/>Hash functions survive quantum attacks; 256-bit IDs and SHA-384 add margin at no cost.</td>
+              <td data-i18n="k200">Identifiers</td>
+              <td data-i18n="k201">128-bit random IDs, stored as HMAC-SHA256 with a server pepper.</td>
+              <td data-i18n="k202"><span class="chip chip--adapt">Strengthen</span><br/>Hash functions survive quantum attacks; 256-bit IDs and SHA-384 add margin at no cost.</td>
             </tr>
             <tr>
-              <td>Challenges &amp; tokens</td>
-              <td>256-bit single-use nonce, 2-minute TTL; HMAC-signed session token, 5 minutes.</td>
-              <td><span class="chip chip--keep">Sound</span><br/>Signatures prove a one-time challenge and encrypt nothing, so there is no "harvest now, decrypt later" exposure.</td>
+              <td data-i18n="k203">Challenges &amp; tokens</td>
+              <td data-i18n="k204">256-bit single-use nonce, 2-minute TTL; HMAC-signed session token, 5 minutes.</td>
+              <td data-i18n="k205"><span class="chip chip--keep">Sound</span><br/>Signatures prove a one-time challenge and encrypt nothing, so there is no "harvest now, decrypt later" exposure.</td>
             </tr>
             <tr>
-              <td>Agility</td>
-              <td>Server whitelist of algorithms, client self-healing on 401/403, admin stats already grouped by algorithm.</td>
-              <td><span class="chip chip--keep">Ready</span><br/>The groundwork for rotation is already there.</td>
+              <td data-i18n="k206">Agility</td>
+              <td data-i18n="k207">Server whitelist of algorithms, client self-healing on 401/403, admin stats already grouped by algorithm.</td>
+              <td data-i18n="k208"><span class="chip chip--keep">Ready</span><br/>The groundwork for rotation is already there.</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <!-- Ladder -->
-      <h3 style="margin-top:4rem;">The algorithm ladder</h3>
+      <h3 data-i18n="k209" style="margin-top:4rem;">The algorithm ladder</h3>
       <div class="alg-ladder">
         <div class="alg-step">
-          <span class="alg-step__when">Today</span>
-          <h4 style="margin:.5rem 0 0;"><code>v2:p256</code></h4>
-          <p>ECDSA P-256. Native, hardware-bound, deprecated after 2030.</p>
+          <span data-i18n="k210" class="alg-step__when">Today</span>
+          <h4 data-i18n="k211" style="margin:.5rem 0 0;"><code>v2:p256</code></h4>
+          <p data-i18n="k212">ECDSA P-256. Native, hardware-bound, deprecated after 2030.</p>
         </div>
         <div class="alg-step">
-          <span class="alg-step__when">Phase 1</span>
-          <h4 style="margin:.5rem 0 0;"><code>v2:p384</code></h4>
-          <p>ECDSA P-384 + SHA-384. The CNSA classical curve, still native and non-extractable in every browser. Zero new dependencies.</p>
+          <span data-i18n="k213" class="alg-step__when">Phase 1</span>
+          <h4 data-i18n="k214" style="margin:.5rem 0 0;"><code>v2:p384</code></h4>
+          <p data-i18n="k215">ECDSA P-384 + SHA-384. The CNSA classical curve, still native and non-extractable in every browser. Zero new dependencies.</p>
         </div>
         <div class="alg-step alg-step--target">
-          <span class="alg-step__when">Phase 3 · Target</span>
-          <h4 style="margin:.5rem 0 0;"><code>v3:p384+mldsa65</code></h4>
-          <p>Two keys, two signatures, both verified. P-384 keeps the hardware lock, ML-DSA-65 (FIPS 204) keeps out the quantum computer.</p>
+          <span data-i18n="k216" class="alg-step__when">Phase 3 · Target</span>
+          <h4 data-i18n="k217" style="margin:.5rem 0 0;"><code>v3:p384+mldsa65</code></h4>
+          <p data-i18n="k218">Two keys, two signatures, both verified. P-384 keeps the hardware lock, ML-DSA-65 (FIPS 204) keeps out the quantum computer.</p>
         </div>
       </div>
 
       <div class="ed-callout">
-        <span class="ed-callout__title">Why hybrid, and not pure post-quantum</span>
-        <p>
+        <span data-i18n="k219" class="ed-callout__title">Why hybrid, and not pure post-quantum</span>
+        <p data-i18n="k220">
           Browsers can't yet hold an ML-DSA key as a non-extractable
           <code>CryptoKey</code>. A pure post-quantum key would sit in IndexedDB
           as plain bytes, readable by any script injection. Pairing it with a
@@ -1456,8 +1446,8 @@
       </div>
 
       <!-- Options -->
-      <h3 style="margin-top:4rem;">Ten options considered</h3>
-      <p>
+      <h3 data-i18n="k221" style="margin-top:4rem;">Ten options considered</h3>
+      <p data-i18n="k222">
         Each was weighed on security, effort and user friction. The final design
         keeps seven, adapts one, and drops two.
       </p>
@@ -1465,69 +1455,69 @@
         <table class="ed-table">
           <thead>
             <tr>
-              <th>Option</th>
-              <th>What it does</th>
-              <th>Decision</th>
+              <th data-i18n="k223">Option</th>
+              <th data-i18n="k224">What it does</th>
+              <th data-i18n="k225">Decision</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>1 · P-384 now</td>
-              <td>Swap P-256 for P-384 + SHA-384 in WebCrypto and Node.</td>
-              <td><span class="chip chip--keep">Kept</span> Immediate, native, invisible to users.</td>
+              <td data-i18n="k226">1 · P-384 now</td>
+              <td data-i18n="k227">Swap P-256 for P-384 + SHA-384 in WebCrypto and Node.</td>
+              <td data-i18n="k228"><span class="chip chip--keep">Kept</span> Immediate, native, invisible to users.</td>
             </tr>
             <tr>
-              <td>2 · Pure ML-DSA</td>
-              <td>Replace ECDSA with ML-DSA-65 only.</td>
-              <td><span class="chip chip--drop">Dropped</span> Loses the non-extractable key in the browser.</td>
+              <td data-i18n="k229">2 · Pure ML-DSA</td>
+              <td data-i18n="k230">Replace ECDSA with ML-DSA-65 only.</td>
+              <td data-i18n="k231"><span class="chip chip--drop">Dropped</span> Loses the non-extractable key in the browser.</td>
             </tr>
             <tr>
-              <td>3 · Hybrid signature</td>
-              <td>P-384 and ML-DSA-65 sign every challenge; both must verify.</td>
-              <td><span class="chip chip--keep">Kept</span> The long-term target.</td>
+              <td data-i18n="k232">3 · Hybrid signature</td>
+              <td data-i18n="k233">P-384 and ML-DSA-65 sign every challenge; both must verify.</td>
+              <td data-i18n="k234"><span class="chip chip--keep">Kept</span> The long-term target.</td>
             </tr>
             <tr>
-              <td>4 · SLH-DSA</td>
-              <td>Hash-based signatures (FIPS 205), no lattice assumptions.</td>
-              <td><span class="chip chip--drop">Dropped</span> Signatures of 8–17 KB and slow on cheap phones, for 5-minute sessions.</td>
+              <td data-i18n="k235">4 · SLH-DSA</td>
+              <td data-i18n="k236">Hash-based signatures (FIPS 205), no lattice assumptions.</td>
+              <td data-i18n="k237"><span class="chip chip--drop">Dropped</span> Signatures of 8–17 KB and slow on cheap phones, for 5-minute sessions.</td>
             </tr>
             <tr>
-              <td>5 · Silent rotation</td>
-              <td>The old key signs off the new one on next contact, same identity.</td>
-              <td><span class="chip chip--keep">Kept</span> Migrates every user without a single tap.</td>
+              <td data-i18n="k238">5 · Silent rotation</td>
+              <td data-i18n="k239">The old key signs off the new one on next contact, same identity.</td>
+              <td data-i18n="k240"><span class="chip chip--keep">Kept</span> Migrates every user without a single tap.</td>
             </tr>
             <tr>
-              <td>6 · Symmetric hardening</td>
-              <td>256-bit IDs, HMAC-SHA384, versioned pepper ring.</td>
-              <td><span class="chip chip--keep">Kept</span> Cheap margin for the database.</td>
+              <td data-i18n="k241">6 · Symmetric hardening</td>
+              <td data-i18n="k242">256-bit IDs, HMAC-SHA384, versioned pepper ring.</td>
+              <td data-i18n="k243"><span class="chip chip--keep">Kept</span> Cheap margin for the database.</td>
             </tr>
             <tr>
-              <td>7 · Symmetric ratchet</td>
-              <td>Agree a shared secret once, then authenticate with HMAC only.</td>
-              <td><span class="chip chip--drop">Dropped</span> Puts device secrets back in the database, against the core principle.</td>
+              <td data-i18n="k244">7 · Symmetric ratchet</td>
+              <td data-i18n="k245">Agree a shared secret once, then authenticate with HMAC only.</td>
+              <td data-i18n="k246"><span class="chip chip--drop">Dropped</span> Puts device secrets back in the database, against the core principle.</td>
             </tr>
             <tr>
-              <td>8 · Hybrid recovery</td>
-              <td>Synced passkey preferring ES384, plus a 256-bit recovery code under Argon2id.</td>
-              <td><span class="chip chip--keep">Kept</span> One tap for most users, a quantum-safe fallback for the rest.</td>
+              <td data-i18n="k247">8 · Hybrid recovery</td>
+              <td data-i18n="k248">Synced passkey preferring ES384, plus a 256-bit recovery code under Argon2id.</td>
+              <td data-i18n="k249"><span class="chip chip--keep">Kept</span> One tap for most users, a quantum-safe fallback for the rest.</td>
             </tr>
             <tr>
-              <td>9 · Short challenges</td>
-              <td>30-second challenges, context-bound signature, lockout after failures.</td>
-              <td><span class="chip chip--adapt">Adapted</span> Kept as anti-replay and anti-abuse, not as a quantum defence (see below).</td>
+              <td data-i18n="k250">9 · Short challenges</td>
+              <td data-i18n="k251">30-second challenges, context-bound signature, lockout after failures.</td>
+              <td data-i18n="k252"><span class="chip chip--adapt">Adapted</span> Kept as anti-replay and anti-abuse, not as a quantum defence (see below).</td>
             </tr>
             <tr>
-              <td>10 · Crypto inventory</td>
-              <td>Admin dashboard: devices per algorithm, migration status, minimum accepted algorithm.</td>
-              <td><span class="chip chip--keep">Kept</span> You can't migrate what you can't count.</td>
+              <td data-i18n="k253">10 · Crypto inventory</td>
+              <td data-i18n="k254">Admin dashboard: devices per algorithm, migration status, minimum accepted algorithm.</td>
+              <td data-i18n="k255"><span class="chip chip--keep">Kept</span> You can't migrate what you can't count.</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="ed-callout">
-        <span class="ed-callout__title">An honest limit: short windows don't stop Shor</span>
-        <p>
+        <span data-i18n="k256" class="ed-callout__title">An honest limit: short windows don't stop Shor</span>
+        <p data-i18n="k257">
           A 30-second challenge stops replay and brute force. It does not stop a
           quantum attacker, who would work offline on the <em>public key</em>,
           which lives for months, and then sign any future challenge in
@@ -1537,14 +1527,14 @@
       </div>
 
       <!-- Phases -->
-      <h3 style="margin-top:4rem;">Three phases</h3>
+      <h3 data-i18n="k258" style="margin-top:4rem;">Three phases</h3>
       <div class="ed-flow" style="margin-top:2rem;">
 
         <div class="ed-flow__step">
           <div class="ed-flow__num">01</div>
           <div>
-            <span class="ed-flow__title">Stronger classical lock, zero new libraries</span>
-            <p class="ed-flow__body">
+            <span data-i18n="k259" class="ed-flow__title">Stronger classical lock, zero new libraries</span>
+            <p data-i18n="k260" class="ed-flow__body">
               New devices register with <code>v2:p384</code>; <code>v2:p256</code>
               stays accepted while devices migrate. A <code>rotate</code> endpoint lets
               each phone switch keys on its next session, keeping the same identity
@@ -1559,8 +1549,8 @@
         <div class="ed-flow__step">
           <div class="ed-flow__num">02</div>
           <div>
-            <span class="ed-flow__title">One-tap recovery</span>
-            <p class="ed-flow__body">
+            <span data-i18n="k261" class="ed-flow__title">One-tap recovery</span>
+            <p data-i18n="k262" class="ed-flow__body">
               A root identity ties together all the device keys of one user.
               A skippable prompt creates the synced passkey (ES384 when the keychain
               supports it, otherwise its default), "I've used the app before" restores
@@ -1573,8 +1563,8 @@
         <div class="ed-flow__step">
           <div class="ed-flow__num">03</div>
           <div>
-            <span class="ed-flow__title">Hybrid post-quantum signatures</span>
-            <p class="ed-flow__body">
+            <span data-i18n="k263" class="ed-flow__title">Hybrid post-quantum signatures</span>
+            <p data-i18n="k264" class="ed-flow__body">
               A pure TypeScript ML-DSA-65 implementation, no fragile native binaries,
               runs on both client and server. Devices hold two keys and send two
               signatures; a session opens only if both verify. Rollout sits behind a
@@ -1587,8 +1577,8 @@
       </div>
 
       <div class="ed-callout">
-        <span class="ed-callout__title">The plan, in one paragraph</span>
-        <p>
+        <span data-i18n="k265" class="ed-callout__title">The plan, in one paragraph</span>
+        <p data-i18n="k266">
           First, a thicker lock that every phone fits by itself the next time it
           opens the app. Then a spare key in the user's own keychain, so a new
           phone isn't a fresh start. Finally, a second lock of a completely
@@ -1606,10 +1596,10 @@
   <section id="future" class="ed-section">
     <div class="container">
 
-      <span class="section-number">05 — Future</span>
-      <h2>Toward invisible authentication</h2>
+      <span data-i18n="k267" class="section-number">05 — Future</span>
+      <h2 data-i18n="k268">Toward invisible authentication</h2>
 
-      <p class="lead">
+      <p data-i18n="k269" class="lead">
         Zero-login systems represent a broader shift:
         identity becomes <em>contextual</em>, temporary and ambient.
         The login screen disappears not because we removed a feature,
@@ -1619,12 +1609,12 @@
       <div class="ed-grid ed-grid--equal" style="margin-top:4rem; gap:4rem;">
 
         <div>
-          <p>
+          <p data-i18n="k270">
             As device biometrics mature and hardware-backed keys become
             universal, the concept of "proving who you are" will feel as
             archaic as typing an IP address to visit a website.
           </p>
-          <p>
+          <p data-i18n="k271">
             The next frontier is <strong>progressive trust</strong>:
             systems that grow confidence over session time and unlock
             sensitive actions only when it's earned. The ethical line is
@@ -1640,8 +1630,8 @@
             <div class="ed-timeline__item">
               <div class="ed-timeline__dot"></div>
               <span class="ed-timeline__year">2024</span>
-              <div class="ed-timeline__title">Passkeys mainstream</div>
-              <p class="ed-timeline__desc">
+              <div data-i18n="k272" class="ed-timeline__title">Passkeys mainstream</div>
+              <p data-i18n="k273" class="ed-timeline__desc">
                 FIDO2/WebAuthn adoption reaches critical mass
                 on iOS, Android and web.
               </p>
@@ -1649,9 +1639,9 @@
 
             <div class="ed-timeline__item ed-timeline__item--active">
               <div class="ed-timeline__dot"></div>
-              <span class="ed-timeline__year">2026 — Now</span>
-              <div class="ed-timeline__title">Zero Login v2</div>
-              <p class="ed-timeline__desc">
+              <span data-i18n="k274" class="ed-timeline__year">2026 — Now</span>
+              <div data-i18n="k275" class="ed-timeline__title">Zero Login v2</div>
+              <p data-i18n="k276" class="ed-timeline__desc">
                 Hardware-bound keys, anonymous identities,
                 versioned and crypto-agile from day one.
               </p>
@@ -1660,8 +1650,8 @@
             <div class="ed-timeline__item">
               <div class="ed-timeline__dot"></div>
               <span class="ed-timeline__year">2027</span>
-              <div class="ed-timeline__title">P-384, recovery, hybrid PQ</div>
-              <p class="ed-timeline__desc">
+              <div data-i18n="k277" class="ed-timeline__title">P-384, recovery, hybrid PQ</div>
+              <p data-i18n="k278" class="ed-timeline__desc">
                 Silent rotation to P-384, one-tap passkey recovery,
                 then hybrid P-384 + ML-DSA-65 signatures.
               </p>
@@ -1670,8 +1660,8 @@
             <div class="ed-timeline__item">
               <div class="ed-timeline__dot"></div>
               <span class="ed-timeline__year">2028</span>
-              <div class="ed-timeline__title">On-device behavioral trust</div>
-              <p class="ed-timeline__desc">
+              <div data-i18n="k279" class="ed-timeline__title">On-device behavioral trust</div>
+              <p data-i18n="k280" class="ed-timeline__desc">
                 Trust levels derived from interaction patterns,
                 computed locally, never centralized.
               </p>
@@ -1680,8 +1670,8 @@
             <div class="ed-timeline__item">
               <div class="ed-timeline__dot"></div>
               <span class="ed-timeline__year">2030+</span>
-              <div class="ed-timeline__title">Post-quantum & ambient</div>
-              <p class="ed-timeline__desc">
+              <div data-i18n="k281" class="ed-timeline__title">Post-quantum & ambient</div>
+              <p data-i18n="k282" class="ed-timeline__desc">
                 NIST deprecates 256-bit curves after 2030. Classical
                 keys retired; identity is contextual, distributed and invisible.
               </p>
@@ -1700,7 +1690,7 @@
   ═══════════════════════════════════════════════ -->
   <section class="ed-quote-section">
     <div class="container">
-      <blockquote>
+      <blockquote data-i18n="k283">
         "Zero Login is not a feature.
         It is a philosophical stance:
         identity should serve the user,
@@ -1711,12 +1701,97 @@
   </section>
 
   <!-- ═══════════════════════════════════════════════
+       06 — FOR DUMMIES (interactive widget)
+  ═══════════════════════════════════════════════ -->
+  <section id="for-dummies" class="ed-section ed-section--surface">
+    <div class="container">
+
+      <span data-i18n="k284" class="section-number">06 — For Dummies</span>
+      <h2 data-i18n="k285">The whole pattern in five little stories</h2>
+
+      <p data-i18n="k286" class="lead">
+        No cryptography degree needed. Pick a story, then press
+        "Next" and watch what travels between your phone and the server.
+      </p>
+
+      <div class="zl-widget" id="zlWidget" data-no-i18n>
+        <div class="zl-tabs" role="tablist" id="zlTabs"></div>
+
+        <div class="zl-stage">
+          <div class="zl-actor">
+            <span class="zl-actor__icon" id="zlLeftIcon">📱</span>
+            <span class="zl-actor__name" id="zlLeftName"></span>
+            <span class="zl-badge" id="zlLeftBadge"></span>
+          </div>
+          <div class="zl-wire">
+            <div class="zl-packet" id="zlPacket"></div>
+          </div>
+          <div class="zl-actor">
+            <span class="zl-actor__icon" id="zlRightIcon">🗄️</span>
+            <span class="zl-actor__name" id="zlRightName"></span>
+            <span class="zl-badge" id="zlRightBadge"></span>
+          </div>
+        </div>
+
+        <div class="zl-caption" aria-live="polite">
+          <span class="zl-step-count" id="zlCount"></span>
+          <h4 id="zlTitle"></h4>
+          <p id="zlBody"></p>
+          <p class="zl-analogy" id="zlAnalogy"></p>
+        </div>
+
+        <div class="zl-controls">
+          <button class="zl-btn" id="zlPrev"></button>
+          <div class="zl-dots" id="zlDots"></div>
+          <button class="zl-btn zl-btn--primary" id="zlNext"></button>
+        </div>
+      </div>
+
+      <!-- Glossary -->
+      <h3 data-i18n="k287" style="margin-top:4rem;">Six words, and you know them all</h3>
+      <div class="ed-tier-grid" style="margin-top:2rem;">
+        <div class="ed-tier">
+          <div class="ed-tier__icon">🔐</div>
+          <span data-i18n="k288" class="ed-tier__name">Private key</span>
+          <p data-i18n="k289" class="ed-tier__desc">The seal. It lives in the phone's secure chip and never comes out, not even for the app.</p>
+        </div>
+        <div class="ed-tier">
+          <div class="ed-tier__icon">📮</div>
+          <span data-i18n="k290" class="ed-tier__name">Public key</span>
+          <p data-i18n="k291" class="ed-tier__desc">The imprint of the seal. Anyone can see it; it's only good for checking stamps.</p>
+        </div>
+        <div class="ed-tier">
+          <div class="ed-tier__icon">🎲</div>
+          <span data-i18n="k292" class="ed-tier__name">Challenge</span>
+          <p data-i18n="k293" class="ed-tier__desc">A random riddle from the server, valid once and for a few seconds, so old answers can't be reused.</p>
+        </div>
+        <div class="ed-tier">
+          <div class="ed-tier__icon">🎫</div>
+          <span data-i18n="k294" class="ed-tier__name">Token</span>
+          <p data-i18n="k295" class="ed-tier__desc">A pass that lasts a few minutes. When it expires, the phone quietly earns a new one.</p>
+        </div>
+        <div class="ed-tier">
+          <div class="ed-tier__icon">☁️</div>
+          <span data-i18n="k296" class="ed-tier__name">Passkey</span>
+          <p data-i18n="k297" class="ed-tier__desc">The spare key, kept in your Apple or Google keychain and unlocked with your fingerprint.</p>
+        </div>
+        <div class="ed-tier ed-tier--featured">
+          <div class="ed-tier__icon">🧮</div>
+          <span data-i18n="k298" class="ed-tier__name">Post-quantum</span>
+          <p data-i18n="k299" class="ed-tier__desc">Locks built on maths that even a future quantum computer can't shortcut.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
        FOOTER
   ═══════════════════════════════════════════════ -->
   <footer class="ed-footer">
     <div class="container ed-footer__inner">
-      <span class="ed-footer__text">© 2026 Alessandro Marocchini</span>
-      <a href="#" class="ed-footer__link">Back to articles</a>
+      <span data-i18n="k300" class="ed-footer__text">© 2026 Alessandro Marocchini</span>
+      <a data-i18n="k301" href="#" class="ed-footer__link">Back to articles</a>
     </div>
   </footer>
 
@@ -1748,6 +1823,301 @@
 
       // Stato iniziale
       syncIcon();
+    })();
+  </script>
+
+<!-- ═══════════════════════════════════════════════
+       LANGUAGE TOGGLE (EN / IT) + FOR DUMMIES WIDGET
+  ═══════════════════════════════════════════════ -->
+  <script>
+    (function () {
+      /* ── Italian translations of the static page (English is read from the page itself) ── */
+      const IT = {"k1": "Zero Login Architecture", "k2": "<a href='#why'>Perché<\/a>", "k3": "<a href='#architecture'>Architettura<\/a>", "k4": "<a href='#recovery'>Recupero<\/a>", "k5": "<a href='#security'>Sicurezza<\/a>", "k9": "<a href='#future'>Futuro<\/a>", "k10": "Architettura di sicurezza / Editoriale", "k12": "Progettare un sistema di autenticazione senza attriti per le applicazioni moderne che mettono la privacy al primo posto.", "k14": "Perché eliminare il login fa crescere l'adozione", "k15": "Nelle app mobili l'attrito uccide la fidelizzazione. L'onboarding tradizionale chiede uno sforzo mentale <em>prima<\/em> che l'utente abbia visto qualcosa di utile.", "k16": "Le ricerche lo confermano: ogni passaggio in più nell'onboarding riduce la conversione del 10–20%. Per un'app di viaggio che vive di scoperte spontanee, è un costo enorme.", "k17": "Travelguidehub elimina del tutto l'autenticazione e sostituisce gli account permanenti con <strong>identità anonime legate al dispositivo<\/strong>: invisibili per l'utente, conformi per costruzione.", "k18": "Abbandoni dopo la schermata di login", "k19": "Fidelizzazione con un onboarding senza attriti", "k20": "“La migliore esperienza di autenticazione è quella che l'utente non nota mai.” <footer>Zero Login Architecture, 2026<\/footer>", "k21": "01.5 — Evoluzione", "k22": "Dalle password all'identità invisibile", "k23": "L'autenticazione è passata dai segreti condivisi a sistemi contestuali e ambientali, che non chiedono all'utente nessuna azione.", "k24": "L'evoluzione dell'autenticazione", "k26": "Utente + segreto", "k28": "Password + codice", "k30": "Identità federata", "k32": "Crittografia biometrica", "k34": "Anonima, legata al dispositivo", "k35": "OGGI", "k36": "02 — Architettura", "k37": "Identità legata al dispositivo", "k38": "L'app non ti chiede mai chi sei. È il telefono stesso a diventare la credenziale: custodisce una chiave privata che non esce mai dal dispositivo e dimostra di essere “lo stesso telefono di prima” firmando una sfida nuova ogni volta che si collega.", "k39": "Pensalo come un sigillo di ceralacca invece che una password. La password è un segreto che devi mandare al server, quindi può essere intercettata, indovinata o rubata. Il sigillo resta nella tua mano: il server controlla solo l'impronta. Copiare l'impronta non serve a nulla senza il sigillo.", "k40": "Password, email o numeri di telefono", "k42": "Identità casuale, non ricavata dai dati del dispositivo", "k43": "Segreti inviati in rete", "k45": "Formato versionato e crypto-agile, con il post-quantum in programma", "k46": "Il ciclo di vita dell'identità", "k47": "Coppia di chiavi nell'hardware sicuro", "k48": "Secure Enclave · StrongBox · WebCrypto (non estraibile)", "k49": "Registra la chiave pubblica", "k50": "Il server assegna un ID casuale", "k51": "Firma una sfida nuova", "k52": "Prova di possesso a ogni sessione", "k53": "Token di sessione a vita breve", "k54": "Pochi minuti, legato alla chiave · Niente email · Niente password", "k55": "Crea una chiave che il telefono non può cedere", "k56": "Al primo avvio l'app genera una coppia di chiavi dentro l'hardware sicuro del dispositivo. La metà privata è marcata come non esportabile: nemmeno l'app può leggerla.", "k57": "Registra solo la metà pubblica", "k58": "Il server salva la chiave pubblica e le assegna un identificativo casuale. Nell'identificativo non finisce nulla del dispositivo (ID hardware, orari), quindi non si può indovinare né ricalcolare.", "k59": "Dimostra il possesso, ogni volta", "k60": "Per aprire una sessione il server invia una sfida monouso, il dispositivo la firma, il server verifica la firma e rilascia un token che scade in pochi minuti.", "k61": "Conserva meno, anche sul server", "k62": "Il database tiene solo un hash con chiave dell'identificativo (HMAC con un “pepe” lato server custodito in un key vault). Un dump rubato del database non contiene nulla che un attaccante possa riutilizzare.", "k63": "v1 — Prima versione", "k64": "Un hash che identifica", "k65": "<code>sha256(deviceId + Date.now())<\/code>, troncato a 16 caratteri", "k66": "Chi conosce la stringa <em>è<\/em> l'utente (identificativo al portatore)", "k67": "Gli input sono prevedibili, quindi l'“irreversibilità” dipende dalla fortuna", "k68": "64 bit: margine stretto contro la forza bruta", "k69": "v2 — Attuale", "k70": "Una chiave che dimostra", "k71": "Chiave privata chiusa nell'hardware sicuro", "k72": "Un ID trapelato è inutile senza il dispositivo", "k73": "Identificativi casuali a 128 bit, niente ricavato dal dispositivo", "k74": "Versione dell'algoritmo salvata con ogni chiave", "k75": "Privacy by design: cosa significa e cosa no", "k76": "Una reinstallazione crea una chiave e un'identità completamente nuove, e le due non vengono mai collegate: la correlazione tra installazioni è impedita <strong>dall'architettura<\/strong>, non solo da una policy. All'interno della stessa installazione, però, l'identificativo è stabile, e per il GDPR un ID pseudonimo è comunque un dato personale. Per questo viene trattato come tale: conservazione minima, un pulsante “dimentica questo dispositivo” e nessun incrocio con altri dati.", "k77": "02.5 — Recupero", "k78": "Cambiare telefono senza perdere nulla", "k79": "Una chiave che non può lasciare il telefono è ciò che rende sicuro Zero Login, ed è anche il suo punto debole evidente: perdi il telefono, perdi l'identità. La soluzione è una chiave di scorta, creata il primo giorno con un solo tocco.", "k80": "Pensa alle chiavi di casa che non si possono duplicare. Una la tieni in tasca per tutti i giorni, la scorta la lasci a qualcuno di fiducia. Qui quel “qualcuno” è il portachiavi che l'utente ha già: il Portachiavi iCloud o il Gestore password di Google.", "k81": "Chiave di tutti i giorni", "k82": "Chiusa nel telefono", "k83": "Legata all'hardware, non esportabile", "k84": "Apre ogni sessione, in silenzio", "k85": "Si perde insieme al telefono, per scelta", "k86": "Chiave di scorta", "k87": "Una passkey sincronizzata", "k88": "Creata al primo avvio con l'impronta", "k89": "Cifrata end-to-end nel portachiavi Apple o Google dell'utente", "k90": "Usata solo per abilitare un nuovo telefono", "k91": "Legata a un root ID casuale a 256 bit: niente nome, niente email", "k92": "Chiede prima P-384 (ES384), altrimenti usa ciò che il portachiavi supporta", "k93": "Il primo avvio, come lo vede l'utente", "k94": "<strong>Benvenuto. Non serve registrarsi.<\/strong><br/> Conferma con l'impronta per non perdere i tuoi viaggi anche se cambi telefono.<br/> <strong>[ Continua con l'impronta ]<\/strong> · <em>Salta<\/em>", "k95": "Un tocco, niente da scrivere. I telefoni senza sensore d'impronta usano il loro metodo di sblocco (volto o PIN), gestito dal sistema operativo.", "k96": "Telefono perso: tre passaggi", "k97": "Configura il nuovo telefono come sempre", "k98": "Accedere all'account Apple o Google, cosa che si fa comunque per foto e contatti, porta con sé anche la chiave di scorta.", "k99": "Tocca “Ho già usato l'app”", "k100": "L'impronta sblocca la chiave di scorta, che firma una sfida del server: “sono sempre io”.", "k101": "Nuova chiave quotidiana, la vecchia revocata", "k102": "Il nuovo telefono crea la sua chiave hardware. Il server la collega alla stessa identità e spegne la chiave del telefono perso: chi lo trova non può farci nulla.", "k103": "Telefono nuovo, con il vecchio ancora in mano", "k104": "Il vecchio telefono può garantire per quello nuovo tramite un QR code. Un QR semplice però ha un punto debole: un attaccante può convincere l'utente a scansionare il <em>suo<\/em> codice, e così il vecchio telefono garantisce per la chiave dell'attaccante. La soluzione è la stessa che usano le passkey tra dispositivi (FIDO hybrid): dimostrare che i due telefoni sono nella stessa stanza.", "k105": "Passo 1", "k106": "QR con chiave di sessione", "k107": "Monouso, scade in due minuti, apre un canale cifrato.", "k108": "Passo 2", "k109": "Vicinanza Bluetooth", "k110": "I telefoni devono trovarsi a pochi metri. Un attaccante remoto non può simularlo.", "k111": "Passo 3", "k112": "Impronta sul vecchio telefono", "k113": "Un telefono rubato e sbloccato non basta per approvare un trasferimento.", "k114": "Passo 4", "k115": "Annullamento entro 48 ore", "k116": "“La tua identità è passata a un nuovo telefono. Non sei stato tu? Annulla.”", "k117": "Casi limite", "k118": "<strong>Cambio di ecosistema dopo aver perso il telefono<\/strong> (iPhone → Android): il portachiavi Apple non arriva su Android, quindi le impostazioni offrono un codice di recupero facoltativo per chi passa da una piattaforma all'altra. Il codice contiene 256 bit di casualità e il server ne conserva solo un hash Argon2id: nessuna curva ellittica coinvolta, quindi resta sicuro anche in un mondo post-quantum. <strong>Chi salta la chiave di scorta<\/strong> usa l'app normalmente, accettando che perdere il telefono significhi ricominciare da capo.", "k119": "03 — Sicurezza", "k120": "Eliminare la superficie d'attacco dell'autenticazione", "k121": "Niente password significa niente credential stuffing, niente pagine di phishing e nessun segreto che valga la pena rubare dal database.", "k122": "L'architettura punta sulla <strong>minimizzazione<\/strong>: raccogliere meno, proteggere di più. Il server conserva chiavi pubbliche, che sono pubbliche per definizione, e hash con chiave degli identificativi. Una violazione non espone nulla di riutilizzabile.", "k123": "Confronto della superficie d'attacco", "k124": "TRADIZIONALE", "k125": "Furto di credenziali", "k127": "Violazione del DB", "k129": "Nessuna credenziale da rubare", "k130": "Nessuna pagina di login da imitare", "k131": "Solo chiavi pubbliche", "k132": "Cosa può ancora andare storto, e come lo gestiamo", "k133": "Togliere il login elimina un'intera classe di attacchi, non tutti. Un'architettura onesta dichiara i rischi che restano.", "k134": "Rischio", "k135": "In parole semplici", "k136": "Contromisura", "k137": "Identificativo trapelato", "k138": "Qualcuno copia l'ID dell'utente da un log o da una richiesta.", "k139": "Da solo è inutile: ogni sessione richiede una firma con la chiave del dispositivo.", "k140": "Account falsi", "k141": "Reinstallare è gratis, quindi una persona può creare migliaia di identità.", "k142": "Attestazione del dispositivo (App Attest, Play Integrity), limiti di frequenza per chiave, token anti-abuso anonimi.", "k143": "Dispositivo compromesso", "k144": "Un malware su un telefono con root usa la chiave finché è lì.", "k145": "Le chiavi hardware non si possono copiare fuori dal telefono; l'attestazione segnala i dispositivi manomessi; i token brevi limitano il danno.", "k146": "Telefono perso o nuovo", "k147": "Senza account, di base non c'è nulla da recuperare.", "k148": "Passkey di scorta creata al primo avvio con l'impronta; trasferimento via QR con vicinanza Bluetooth quando il vecchio telefono è a portata di mano (vedi Recupero).", "k149": "Revoca", "k150": "Una chiave va spenta, dall'utente o da noi.", "k151": "Registro delle chiavi lato server (attiva / revocata) e un endpoint “dimentica questo dispositivo”, che serve anche per la cancellazione GDPR. Con il recupero, “dimentica” vale per l'intera root identity: tutte le chiavi dei dispositivi e la passkey in un colpo solo.", "k152": "Computer quantistico", "k153": "Una macchina futura potrebbe calcolare la chiave privata partendo da quella pubblica.", "k154": "Firma ibrida (P-384 + ML-DSA-65) in programma; rotazione automatica delle chiavi; nulla di cifrato da raccogliere, perché le firme dimostrano solo una sfida monouso (vedi Post-Quantum).", "k155": "Sfide forzate", "k156": "Qualcuno bersaglia l'endpoint di sessione con firme false.", "k157": "Sfide monouso valide 30 secondi, firma legata al contesto, identità sospesa dopo ripetuti fallimenti.", "k158": "03.5 — Modello di fiducia", "k159": "Fiducia a livelli, senza credenziali", "k160": "Un'ancora crittografica, più segnali facoltativi che regolano quanto il sistema si fida di una sessione. L'ancora è obbligatoria; i segnali sono grossolani, elaborati sul dispositivo quando possibile e mai usati per identificare la persona.", "k161": "Livello 1 · Ancora", "k162": "Chiave del dispositivo", "k163": "Chiave privata legata all'hardware. Dimostra “stessa installazione” a ogni sessione. Una nuova a ogni reinstallazione.", "k164": "Livello 2", "k165": "Integrità", "k166": "L'attestazione della piattaforma conferma un'app autentica su un dispositivo autentico e non manomesso.", "k167": "Livello 3", "k168": "Contesto", "k169": "Segnali grossolani (paese, ora del giorno) per individuare anomalie. Mai posizione precisa, mai conservati a lungo.", "k170": "Livello 4", "k171": "Comportamento", "k172": "Schemi d'uso, valutati sul dispositivo. Sperimentale: potente, ma è anche profilazione, quindi resta su consenso esplicito.", "k173": "04 — Crypto-agilità", "k174": "Costruita per sopravvivere ai propri algoritmi", "k175": "Prima o poi ogni serratura viene scassinata. La domanda non è <em>se<\/em> la crittografia di oggi si indebolirà, ma se il sistema saprà cambiare serratura senza cambiare porta.", "k176": "La minaccia più concreta è il calcolo quantistico. Un computer quantistico abbastanza grande romperebbe gli schemi di firma attuali (ECDSA, Ed25519), mentre le funzioni di hash come SHA-256 reggono bene a lunghezza piena. Nessuno può prevedere quando, quindi Zero Login non ci prova: è progettato perché cambiare algoritmo sia un'operazione di routine, non un'emergenza.", "k177": "Ogni chiave dice cos'è", "k178": "Ogni chiave e identificativo salvato porta un prefisso di versione (<code>v2:p256:…<\/code>). Quando un algoritmo cade, sappiamo esattamente quali record sono coinvolti.", "k179": "Migrazione al contatto successivo", "k180": "Visto che l'identità vive sul dispositivo, la migrazione è naturale: il telefono si autentica un'ultima volta con la vecchia chiave e ne registra una nuova. Nessuna azione dell'utente, nessun fermo.", "k181": "Un interruttore remoto", "k182": "L'elenco degli algoritmi accettati è configurazione del server. Uno deprecato si può rifiutare all'istante, forzando la rotazione senza pubblicare un aggiornamento dell'app.", "k183": "Ibrido, pronto per il post-quantum", "k184": "Le firme possono affiancare un algoritmo classico a uno post-quantum (ML-DSA, NIST FIPS 204): un attaccante deve romperli entrambi. In transito, lo scambio di chiavi TLS ibrido (X25519 + ML-KEM) protegge dal traffico registrato oggi e decifrato domani. Il piano concreto è nella sezione successiva.", "k185": "Tutto a vita breve", "k186": "I token durano minuti, le sfide secondi, le chiavi di sessione sono effimere e il pepe del server ruota grazie a un portachiavi versionato, così i vecchi hash restano verificabili durante il passaggio. Una rottura futura vale poco se i segreti sono già scaduti.", "k187": "La regola di fondo", "k188": "Niente crittografia fatta in casa. Solo API di piattaforma e librerie verificate, più un inventario aggiornato di quale algoritmo si usa e dove. Quando gli standard si muovono, il sistema li segue.", "k189": "04.5 — Roadmap post-quantum", "k190": "Cambiare le serrature, una porta alla volta", "k191": "La crypto-agilità era una promessa. A fine 2026 gli standard si sono mossi, e questo è il piano per mantenerla.", "k192": "Il piano di transizione definitivo del NIST (IR 8547, ottobre 2026) depreca ora le curve ellittiche a 256 bit come P-256 dopo il 2030, la stessa data di RSA-2048, e vieta ogni firma classica dopo il 2035. La suite CNSA 2.0 della NSA va nella stessa direzione: P-384 come minimo classico oggi, ML-DSA basato sui reticoli come destinazione. Oggi Zero Login usa P-256, quindi deve muoversi.", "k193": "A che punto è il codice attuale", "k194": "Componente", "k195": "Oggi", "k196": "Giudizio", "k197": "Firma del dispositivo", "k198": "ECDSA P-256 + SHA-256 (<code>v2:p256<\/code>), chiave WebCrypto non estraibile in IndexedDB.", "k199": "<span class='chip chip--drop'>Da cambiare<\/span><br/>L'isolamento hardware è giusto; la curva è nella lista di deprecazione del NIST e cede a un computer quantistico.", "k200": "Identificativi", "k201": "ID casuali a 128 bit, salvati come HMAC-SHA256 con un pepe lato server.", "k202": "<span class='chip chip--adapt'>Da rafforzare<\/span><br/>Le funzioni di hash resistono agli attacchi quantistici; ID a 256 bit e SHA-384 aggiungono margine a costo zero.", "k203": "Sfide e token", "k204": "Nonce monouso a 256 bit, durata 2 minuti; token di sessione firmato con HMAC, 5 minuti.", "k205": "<span class='chip chip--keep'>Solido<\/span><br/>Le firme dimostrano una sfida monouso e non cifrano nulla, quindi non c'è esposizione al “raccogli ora, decifra dopo”.", "k206": "Agilità", "k207": "Whitelist degli algoritmi sul server, auto-riparazione del client su 401/403, statistiche admin già raggruppate per algoritmo.", "k208": "<span class='chip chip--keep'>Pronto<\/span><br/>Le basi per la rotazione ci sono già.", "k209": "La scala degli algoritmi", "k210": "Oggi", "k212": "ECDSA P-256. Nativa, legata all'hardware, deprecata dopo il 2030.", "k213": "Fase 1", "k215": "ECDSA P-384 + SHA-384. La curva classica della CNSA, ancora nativa e non estraibile in ogni browser. Zero nuove dipendenze.", "k216": "Fase 3 · Obiettivo", "k218": "Due chiavi, due firme, entrambe verificate. P-384 mantiene il blocco hardware, ML-DSA-65 (FIPS 204) tiene fuori il computer quantistico.", "k219": "Perché ibrido e non post-quantum puro", "k220": "I browser non sanno ancora custodire una chiave ML-DSA come <code>CryptoKey<\/code> non estraibile. Una chiave solo post-quantum starebbe in IndexedDB come semplici byte, leggibili da qualsiasi script iniettato. Affiancarla a una chiave P-384 che il browser si rifiuta di esportare significa che all'attaccante servono sia un computer quantistico <em>sia<\/em> un modo per rubare dal dispositivo. Il costo è di circa 2 KB di chiave pubblica e 3,3 KB di firma, pagati una volta ogni pochi minuti.", "k221": "Dieci opzioni valutate", "k222": "Ognuna è stata pesata su sicurezza, sforzo e attrito per l'utente. Il progetto finale ne tiene sette, ne adatta una e ne scarta due.", "k223": "Opzione", "k224": "Cosa fa", "k225": "Decisione", "k226": "1 · P-384 subito", "k227": "Sostituire P-256 con P-384 + SHA-384 in WebCrypto e Node.", "k228": "<span class='chip chip--keep'>Tenuta<\/span> Immediata, nativa, invisibile agli utenti.", "k229": "2 · ML-DSA puro", "k230": "Sostituire ECDSA con il solo ML-DSA-65.", "k231": "<span class='chip chip--drop'>Scartata<\/span> Perde la chiave non estraibile nel browser.", "k232": "3 · Firma ibrida", "k233": "P-384 e ML-DSA-65 firmano ogni sfida; devono verificarsi entrambe.", "k234": "<span class='chip chip--keep'>Tenuta<\/span> L'obiettivo di lungo periodo.", "k236": "Firme basate su hash (FIPS 205), senza ipotesi sui reticoli.", "k237": "<span class='chip chip--drop'>Scartata<\/span> Firme da 8–17 KB e lente sui telefoni economici, per sessioni da 5 minuti.", "k238": "5 · Rotazione silenziosa", "k239": "La vecchia chiave autorizza la nuova al contatto successivo, stessa identità.", "k240": "<span class='chip chip--keep'>Tenuta<\/span> Migra tutti gli utenti senza un solo tocco.", "k241": "6 · Rafforzamento simmetrico", "k242": "ID a 256 bit, HMAC-SHA384, portachiavi di pepe versionati.", "k243": "<span class='chip chip--keep'>Tenuta<\/span> Margine a basso costo per il database.", "k244": "7 · Ratchet simmetrico", "k245": "Concordare una volta un segreto condiviso, poi autenticarsi solo con HMAC.", "k246": "<span class='chip chip--drop'>Scartata<\/span> Rimette i segreti dei dispositivi nel database, contro il principio di base.", "k247": "8 · Recupero ibrido", "k248": "Passkey sincronizzata che preferisce ES384, più un codice di recupero a 256 bit protetto con Argon2id.", "k249": "<span class='chip chip--keep'>Tenuta<\/span> Un tocco per la maggior parte degli utenti, una via d'uscita a prova di quantum per gli altri.", "k250": "9 · Sfide brevi", "k251": "Sfide da 30 secondi, firma legata al contesto, blocco dopo i fallimenti.", "k252": "<span class='chip chip--adapt'>Adattata<\/span> Tenuta come difesa da replay e abusi, non come difesa quantistica (vedi sotto).", "k253": "10 · Inventario crittografico", "k254": "Dashboard admin: dispositivi per algoritmo, stato della migrazione, algoritmo minimo accettato.", "k255": "<span class='chip chip--keep'>Tenuta<\/span> Non puoi migrare ciò che non sai contare.", "k256": "Un limite onesto: le finestre brevi non fermano Shor", "k257": "Una sfida da 30 secondi ferma replay e forza bruta. Non ferma un attaccante quantistico, che lavorerebbe con calma sulla <em>chiave pubblica<\/em>, valida per mesi, e poi firmerebbe qualsiasi sfida futura in pochi millisecondi. Solo una firma post-quantum chiude quella porta, ed è per questo che esiste la fase 3.", "k258": "Tre fasi", "k259": "Serratura classica più robusta, zero nuove librerie", "k260": "I nuovi dispositivi si registrano con <code>v2:p384<\/code>; <code>v2:p256<\/code> resta accettato mentre i dispositivi migrano. Un endpoint <code>rotate<\/code> permette a ogni telefono di cambiare chiave alla sessione successiva, mantenendo identità e cronologia. Gli ID passano a 256 bit, gli hash a HMAC-SHA384 con un portachiavi di pepe versionati, le sfide a 30 secondi con blocco dopo cinque firme non valide. La dashboard admin mostra in tempo reale la migrazione P-256 → P-384.", "k261": "Recupero con un tocco", "k262": "Una root identity tiene insieme tutte le chiavi dei dispositivi di un utente. Un invito facoltativo crea la passkey sincronizzata (ES384 se il portachiavi lo supporta, altrimenti il suo default), “Ho già usato l'app” la ripristina su un nuovo telefono e un codice di recupero facoltativo copre il cambio di ecosistema. “Dimenticami” cancella l'intera root identity.", "k263": "Firme ibride post-quantum", "k264": "Un'implementazione di ML-DSA-65 in puro TypeScript, senza fragili binari nativi, gira sia sul client sia sul server. I dispositivi hanno due chiavi e inviano due firme; una sessione si apre solo se entrambe sono valide. Il rilascio è dietro un flag, riusa il motore di rotazione della fase 1 ed è monitorato dalla dashboard finché <code>v2<\/code> non si può spegnere.", "k265": "Il piano in un paragrafo", "k266": "Prima, una serratura più spessa che ogni telefono si monta da solo la prossima volta che apre l'app. Poi, una chiave di scorta nel portachiavi dell'utente, così un telefono nuovo non vuol dire ricominciare. Infine, una seconda serratura di tipo completamente diverso accanto alla prima: per entrare, un attaccante dovrebbe romperle entrambe, con una matematica che non aiuta con l'altra.", "k267": "05 — Futuro", "k268": "Verso l'autenticazione invisibile", "k269": "I sistemi senza login rappresentano un cambiamento più ampio: l'identità diventa <em>contestuale<\/em>, temporanea e ambientale. La schermata di login sparisce non perché abbiamo tolto una funzione, ma perché l'identità smette di richiedere di essere dichiarata.", "k270": "Man mano che la biometria matura e le chiavi hardware diventano universali, l'idea di “dimostrare chi sei” sembrerà antiquata come digitare un indirizzo IP per visitare un sito.", "k271": "La prossima frontiera è la <strong>fiducia progressiva<\/strong>: sistemi che aumentano la fiducia durante la sessione e sbloccano le azioni sensibili solo quando è meritata. Il confine etico è chiaro: quella fiducia va calcolata sul dispositivo dell'utente e non deve mai diventare un profilo sui nostri server.", "k272": "Passkey per tutti", "k273": "L'adozione di FIDO2/WebAuthn raggiunge la massa critica su iOS, Android e web.", "k274": "2026 — Oggi", "k276": "Chiavi legate all'hardware, identità anonime, versionate e crypto-agili dal primo giorno.", "k277": "P-384, recupero, PQ ibrido", "k278": "Rotazione silenziosa a P-384, recupero con passkey in un tocco, poi firme ibride P-384 + ML-DSA-65.", "k279": "Fiducia comportamentale sul dispositivo", "k280": "Livelli di fiducia ricavati dagli schemi di interazione, calcolati in locale, mai centralizzati.", "k281": "Post-quantum e ambientale", "k282": "Il NIST depreca le curve a 256 bit dopo il 2030. Chiavi classiche in pensione; identità contestuale, distribuita e invisibile.", "k283": "“Zero Login non è una funzione. È una presa di posizione: l'identità deve servire l'utente, non il contrario.” <footer>Alessandro Marocchini — Travelguidehub, 2026<\/footer>", "k285": "Tutto il pattern in cinque piccole storie", "k286": "Non serve una laurea in crittografia. Scegli una storia, premi “Avanti” e guarda cosa viaggia tra il tuo telefono e il server.", "k287": "Sei parole, e le conosci tutte", "k288": "Chiave privata", "k289": "Il sigillo. Vive nel chip sicuro del telefono e non esce mai, nemmeno per l'app.", "k290": "Chiave pubblica", "k291": "L'impronta del sigillo. Chiunque può vederla; serve solo a controllare i timbri.", "k292": "Sfida", "k293": "Un indovinello casuale del server, valido una volta sola e per pochi secondi, così le vecchie risposte non si possono riusare.", "k295": "Un pass che dura pochi minuti. Quando scade, il telefono se ne guadagna uno nuovo in silenzio.", "k297": "La chiave di scorta, custodita nel tuo portachiavi Apple o Google e sbloccata con l'impronta.", "k299": "Serrature costruite su una matematica che nemmeno un futuro computer quantistico sa aggirare.", "k301": "Torna agli articoli"};
+
+      /* ── Widget copy ── */
+      const UI = {
+        en: { prev: '← Back', next: 'Next →', again: 'Start again ↺', step: 'Step', of: 'of', pageTitle: 'Zero Login Architecture' },
+        it: { prev: '← Indietro', next: 'Avanti →', again: 'Ricomincia ↺', step: 'Passo', of: 'di', pageTitle: 'Zero Login Architecture' }
+      };
+
+      // dir: 'right' = phone → server, 'left' = server → phone, null = nothing travels
+      const STORIES = {
+        en: [
+          {
+            tab: '1 · First launch', left: ['📱', 'Your phone'], right: ['🗄️', 'Server'],
+            steps: [
+              { dir: null, lb: '🔐 seal created', title: 'The phone makes a seal',
+                body: 'On first launch the phone creates a pair: a private seal it never shows anyone, and a public imprint anyone may see.',
+                analogy: 'Like engraving your own wax seal and locking it in a drawer.' },
+              { dir: 'right', packet: '📮 public imprint', rb: '🗂️ imprint saved', title: 'Only the imprint travels',
+                body: 'The phone sends the public half. No name, no email, no password.',
+                analogy: 'You send a stamp of your seal, not the seal itself.' },
+              { dir: 'left', packet: '🆔 random number', title: 'The server gives it a number',
+                body: 'A random number, not derived from anything on the phone. In the database it is stored only as a keyed hash.',
+                analogy: 'A cloakroom ticket: it says nothing about who you are.' }
+            ]
+          },
+          {
+            tab: '2 · Every session', left: ['📱', 'Your phone'], right: ['🗄️', 'Server'],
+            steps: [
+              { dir: 'left', packet: '🎲 one-time riddle', title: 'A riddle that expires',
+                body: 'The server sends a random challenge, valid for 30 seconds and only once.',
+                analogy: 'A bouncer who asks a different question every night.' },
+              { dir: null, lb: '✍️ signed', title: 'The phone stamps it',
+                body: 'The private seal signs the challenge inside the secure chip. The seal itself never comes out.',
+                analogy: 'You stamp the note without ever handing over the seal.' },
+              { dir: 'right', packet: '📨 stamped answer', rb: '🔍 checking…', title: 'The server checks the imprint',
+                body: 'It compares the stamp with the imprint it saved. If they match, it is the same phone as before.',
+                analogy: 'Like comparing a wax stamp with the sample on file.' },
+              { dir: 'left', packet: '🎫 5-minute pass', rb: '✅ welcome back', title: 'A short-lived pass',
+                body: 'The app uses this pass for a few minutes, then repeats the dance in the background. The user sees nothing.',
+                analogy: 'A wristband that expires quickly, so a lost one is worth little.' }
+            ]
+          },
+          {
+            tab: '3 · A thief', left: ['🕵️', 'Attacker'], right: ['🗄️', 'Server'],
+            steps: [
+              { dir: 'right', packet: '🆔 stolen number', title: 'Someone copies the number',
+                body: 'An attacker finds the phone\'s ID in a log and tries to log in with it.',
+                analogy: 'Someone photographs your cloakroom ticket.' },
+              { dir: 'left', packet: '🎲 riddle', title: 'The server asks for the stamp',
+                body: 'As always, it sends a challenge that must be signed with the private seal.',
+                analogy: 'The bouncer asks the question of the night.' },
+              { dir: null, lb: '❌ no seal', rb: '⛔ rejected', title: 'No seal, no entry',
+                body: 'Without the private key there is no valid signature. And a stolen database holds only imprints and hashes: nothing to replay.',
+                analogy: 'A photo of the ticket is not the coat.' }
+            ]
+          },
+          {
+            tab: '4 · Lost phone', left: ['📲', 'New phone'], right: ['🗄️', 'Server'],
+            steps: [
+              { dir: null, lb: '☁️ spare key here', title: 'The spare key comes along',
+                body: 'On day one you saved a passkey with your fingerprint. Signing in to Apple or Google on the new phone brings it back.',
+                analogy: 'The spare house key was with someone you trust.' },
+              { dir: 'right', packet: '👆 “it\'s still me”', title: 'Tap and touch',
+                body: 'Tap “I\'ve used the app before” and touch the sensor: the spare key signs a challenge.',
+                analogy: 'You show up with the spare key in hand.' },
+              { dir: 'right', packet: '🔐 new everyday key', rb: '🔗 same identity', title: 'New lock, same identity',
+                body: 'The new phone creates its own hardware key, and the server links it to your existing identity.',
+                analogy: 'A new lock on the door, same house, same furniture.' },
+              { dir: null, rb: '🚫 old key off', title: 'The lost phone is switched off',
+                body: 'The server revokes the old phone\'s key. Whoever finds it can\'t do anything with it.',
+                analogy: 'The old key no longer opens anything.' }
+            ]
+          },
+          {
+            tab: '5 · Quantum upgrade', left: ['📱', 'Your phone'], right: ['🗄️', 'Server'],
+            steps: [
+              { dir: null, lb: '⚠️ P-256', title: 'Today\'s lock is ageing',
+                body: 'A future quantum computer could rebuild a private seal from its public imprint. NIST will retire 256-bit curves after 2030.',
+                analogy: 'Locksmiths have announced a master key is coming.' },
+              { dir: 'right', packet: '🔁 P-256 → P-384', rb: '🔗 same identity', title: 'The phone changes lock by itself',
+                body: 'The next time the app opens, the old key vouches for a new, thicker one. Same identity, same history, zero taps.',
+                analogy: 'The old key opens the door one last time to fit a stronger lock.' },
+              { dir: 'right', packet: '🔐 + 🧮 two signatures', rb: '✅ both valid', title: 'Two locks of different kinds',
+                body: 'Phase 3 adds a lattice-based lock (ML-DSA-65) beside the classical one. Both must open: a quantum computer breaks one, not the other.',
+                analogy: 'A key lock plus a combination lock: one master key doesn\'t open both.' }
+            ]
+          }
+        ],
+        it: [
+          {
+            tab: '1 · Primo avvio', left: ['📱', 'Il tuo telefono'], right: ['🗄️', 'Server'],
+            steps: [
+              { dir: null, lb: '🔐 sigillo creato', title: 'Il telefono si fa un sigillo',
+                body: 'Al primo avvio il telefono crea una coppia: un sigillo privato che non mostra a nessuno e un\'impronta pubblica che tutti possono vedere.',
+                analogy: 'Come incidere un sigillo di ceralacca tutto tuo e chiuderlo in un cassetto.' },
+              { dir: 'right', packet: '📮 impronta pubblica', rb: '🗂️ impronta salvata', title: 'Viaggia solo l\'impronta',
+                body: 'Il telefono invia la metà pubblica. Niente nome, niente email, niente password.',
+                analogy: 'Mandi un timbro del sigillo, non il sigillo.' },
+              { dir: 'left', packet: '🆔 numero casuale', title: 'Il server gli dà un numero',
+                body: 'Un numero casuale, non ricavato da nulla del telefono. Nel database viene salvato solo come hash con chiave.',
+                analogy: 'Lo scontrino del guardaroba: non dice nulla di chi sei.' }
+            ]
+          },
+          {
+            tab: '2 · Ogni volta', left: ['📱', 'Il tuo telefono'], right: ['🗄️', 'Server'],
+            steps: [
+              { dir: 'left', packet: '🎲 indovinello usa e getta', title: 'Un indovinello che scade',
+                body: 'Il server invia una sfida casuale, valida 30 secondi e una volta sola.',
+                analogy: 'Un buttafuori che ogni sera fa una domanda diversa.' },
+              { dir: null, lb: '✍️ firmato', title: 'Il telefono ci mette il timbro',
+                body: 'Il sigillo privato firma la sfida dentro il chip sicuro. Il sigillo non esce mai.',
+                analogy: 'Timbri il biglietto senza mai consegnare il sigillo.' },
+              { dir: 'right', packet: '📨 risposta timbrata', rb: '🔍 controllo…', title: 'Il server controlla l\'impronta',
+                body: 'Confronta il timbro con l\'impronta che ha salvato. Se coincidono, è lo stesso telefono di prima.',
+                analogy: 'Come confrontare un timbro di ceralacca con il campione in archivio.' },
+              { dir: 'left', packet: '🎫 pass da 5 minuti', rb: '✅ bentornato', title: 'Un pass a scadenza breve',
+                body: 'L\'app usa questo pass per pochi minuti, poi ripete tutto in sottofondo. L\'utente non vede nulla.',
+                analogy: 'Un braccialetto che scade presto: se lo perdi, vale poco.' }
+            ]
+          },
+          {
+            tab: '3 · Un ladro', left: ['🕵️', 'Attaccante'], right: ['🗄️', 'Server'],
+            steps: [
+              { dir: 'right', packet: '🆔 numero rubato', title: 'Qualcuno copia il numero',
+                body: 'Un attaccante trova l\'ID del telefono in un log e prova ad entrare con quello.',
+                analogy: 'Qualcuno fotografa lo scontrino del tuo guardaroba.' },
+              { dir: 'left', packet: '🎲 indovinello', title: 'Il server chiede il timbro',
+                body: 'Come sempre, invia una sfida che va firmata con il sigillo privato.',
+                analogy: 'Il buttafuori fa la domanda della sera.' },
+              { dir: null, lb: '❌ niente sigillo', rb: '⛔ respinto', title: 'Niente sigillo, niente ingresso',
+                body: 'Senza la chiave privata non c\'è nessuna firma valida. E un database rubato contiene solo impronte e hash: nulla da riutilizzare.',
+                analogy: 'La foto dello scontrino non è il cappotto.' }
+            ]
+          },
+          {
+            tab: '4 · Telefono perso', left: ['📲', 'Telefono nuovo'], right: ['🗄️', 'Server'],
+            steps: [
+              { dir: null, lb: '☁️ scorta arrivata', title: 'Arriva la chiave di scorta',
+                body: 'Il primo giorno hai salvato una passkey con l\'impronta. Accedendo ad Apple o Google sul nuovo telefono, torna con te.',
+                analogy: 'La chiave di scorta di casa era da una persona di fiducia.' },
+              { dir: 'right', packet: '👆 “sono sempre io”', title: 'Un tocco e l\'impronta',
+                body: 'Tocca “Ho già usato l\'app” e appoggia il dito: la chiave di scorta firma una sfida.',
+                analogy: 'Ti presenti con la chiave di scorta in mano.' },
+              { dir: 'right', packet: '🔐 nuova chiave quotidiana', rb: '🔗 stessa identità', title: 'Nuova serratura, stessa identità',
+                body: 'Il nuovo telefono crea la sua chiave hardware e il server la collega alla tua identità di sempre.',
+                analogy: 'Una serratura nuova alla porta, stessa casa, stessi mobili.' },
+              { dir: null, rb: '🚫 vecchia spenta', title: 'Il telefono perso viene spento',
+                body: 'Il server revoca la chiave del vecchio telefono. Chi lo trova non può farci nulla.',
+                analogy: 'La vecchia chiave non apre più niente.' }
+            ]
+          },
+          {
+            tab: '5 · Arriva il quantum', left: ['📱', 'Il tuo telefono'], right: ['🗄️', 'Server'],
+            steps: [
+              { dir: null, lb: '⚠️ P-256', title: 'La serratura di oggi invecchia',
+                body: 'Un futuro computer quantistico potrebbe ricostruire il sigillo privato partendo dall\'impronta pubblica. Il NIST manderà in pensione le curve a 256 bit dopo il 2030.',
+                analogy: 'I fabbri hanno annunciato che sta arrivando un passe-partout.' },
+              { dir: 'right', packet: '🔁 P-256 → P-384', rb: '🔗 stessa identità', title: 'Il telefono cambia serratura da solo',
+                body: 'La prossima volta che apri l\'app, la vecchia chiave garantisce per una nuova, più spessa. Stessa identità, stessa cronologia, zero tocchi.',
+                analogy: 'La vecchia chiave apre la porta un\'ultima volta per montare una serratura più robusta.' },
+              { dir: 'right', packet: '🔐 + 🧮 due firme', rb: '✅ entrambe valide', title: 'Due serrature di tipo diverso',
+                body: 'La fase 3 aggiunge una serratura basata sui reticoli (ML-DSA-65) accanto a quella classica. Devono aprirsi entrambe: un computer quantistico ne rompe una, non l\'altra.',
+                analogy: 'Una serratura a chiave più un lucchetto a combinazione: un passe-partout non li apre tutti e due.' }
+            ]
+          }
+        ]
+      };
+
+      /* ── Storage helpers (may be unavailable) ── */
+      function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+      function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+      /* ── Static page translation ── */
+      const nodes = Array.from(document.querySelectorAll('[data-i18n]'));
+      const EN = {};
+      nodes.forEach(n => { EN[n.dataset.i18n] = n.innerHTML; });
+
+      let lang = load('ed-lang') ||
+        ((navigator.language || '').toLowerCase().startsWith('it') ? 'it' : 'en');
+
+      const langBtn = document.getElementById('langToggle');
+
+      function applyLang() {
+        nodes.forEach(n => {
+          const k = n.dataset.i18n;
+          const html = lang === 'it' && IT[k] != null ? IT[k] : EN[k];
+          if (n.innerHTML !== html) n.innerHTML = html;
+        });
+        document.documentElement.lang = lang;
+        document.title = UI[lang].pageTitle;
+        langBtn.textContent = lang === 'it' ? 'EN' : 'IT';
+        const label = lang === 'it' ? 'Read in English' : 'Leggi in italiano';
+        langBtn.setAttribute('aria-label', label);
+        langBtn.title = label;
+        renderWidget(false);
+      }
+
+      langBtn.addEventListener('click', function () {
+        lang = lang === 'it' ? 'en' : 'it';
+        save('ed-lang', lang);
+        applyLang();
+      });
+
+      /* ── Widget ── */
+      const $ = id => document.getElementById(id);
+      const el = {
+        tabs: $('zlTabs'), packet: $('zlPacket'),
+        lIcon: $('zlLeftIcon'), lName: $('zlLeftName'), lBadge: $('zlLeftBadge'),
+        rIcon: $('zlRightIcon'), rName: $('zlRightName'), rBadge: $('zlRightBadge'),
+        count: $('zlCount'), title: $('zlTitle'), body: $('zlBody'), analogy: $('zlAnalogy'),
+        prev: $('zlPrev'), next: $('zlNext'), dots: $('zlDots')
+      };
+      let story = 0, step = 0;
+
+      function setBadge(node, text) {
+        node.textContent = text || '';
+        node.classList.toggle('is-on', !!text);
+      }
+
+      function renderWidget(animate) {
+        const stories = STORIES[lang];
+        const s = stories[story];
+        const st = s.steps[step];
+        const ui = UI[lang];
+
+        // tabs
+        el.tabs.innerHTML = '';
+        stories.forEach((x, i) => {
+          const b = document.createElement('button');
+          b.className = 'zl-tab';
+          b.type = 'button';
+          b.setAttribute('role', 'tab');
+          b.setAttribute('aria-selected', i === story ? 'true' : 'false');
+          b.textContent = x.tab;
+          b.addEventListener('click', () => { story = i; step = 0; renderWidget(true); });
+          el.tabs.appendChild(b);
+        });
+
+        // actors
+        el.lIcon.textContent = s.left[0];  el.lName.textContent = s.left[1];
+        el.rIcon.textContent = s.right[0]; el.rName.textContent = s.right[1];
+        setBadge(el.lBadge, st.lb);
+        setBadge(el.rBadge, st.rb);
+
+        // packet
+        el.packet.classList.remove('go-right', 'go-left');
+        el.packet.textContent = !st.packet ? '' :
+          st.dir === 'left' ? '← ' + st.packet : st.packet + ' →';
+        if (st.dir) {
+          if (animate) void el.packet.offsetWidth;   // restart the animation
+          el.packet.classList.add(st.dir === 'right' ? 'go-right' : 'go-left');
+          if (!animate) el.packet.style.animationDuration = '0s';
+          else el.packet.style.animationDuration = '';
+        }
+
+        // caption
+        el.count.textContent = ui.step + ' ' + (step + 1) + ' ' + ui.of + ' ' + s.steps.length;
+        el.title.textContent = st.title;
+        el.body.textContent = st.body;
+        el.analogy.textContent = st.analogy;
+
+        // controls
+        el.prev.textContent = ui.prev;
+        el.prev.disabled = step === 0;
+        const last = step === s.steps.length - 1;
+        el.next.textContent = last ? ui.again : ui.next;
+
+        el.dots.innerHTML = '';
+        s.steps.forEach((_, i) => {
+          const d = document.createElement('button');
+          d.type = 'button';
+          d.className = 'zl-dot' + (i === step ? ' is-on' : '');
+          d.setAttribute('aria-label', ui.step + ' ' + (i + 1));
+          d.addEventListener('click', () => { step = i; renderWidget(true); });
+          el.dots.appendChild(d);
+        });
+      }
+
+      el.prev.addEventListener('click', () => { if (step > 0) { step--; renderWidget(true); } });
+      el.next.addEventListener('click', () => {
+        const n = STORIES[lang][story].steps.length;
+        step = step < n - 1 ? step + 1 : 0;
+        renderWidget(true);
+      });
+
+      applyLang();
     })();
   </script>
 
